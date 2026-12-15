@@ -76,7 +76,7 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 .lnk:hover{color:var(--blue);background-size:0 2px}
 
 /* type */
-.h1{font-family:var(--fd);font-weight:700;font-size:clamp(46px,8.7vw,132px);line-height:.96;letter-spacing:-.045em;text-wrap:balance}
+.h1{font-family:var(--fd);font-weight:700;font-size:clamp(46px,min(8.7vw,14.6vh),132px);line-height:.96;letter-spacing:-.045em;text-wrap:balance}
 .h2{font-family:var(--fd);font-weight:700;font-size:clamp(36px,5.6vw,84px);line-height:1;letter-spacing:-.042em;text-wrap:balance}
 .h3{font-family:var(--fd);font-weight:600;font-size:clamp(24px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em}
 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
@@ -150,12 +150,14 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 /* exams index */
 .exg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start;margin-top:clamp(32px,4.5vw,72px)}
 .exl{border-bottom:1px solid var(--line)}
+.ext{display:none}
 .ex{border-top:1px solid var(--line)}
-.exb{display:flex;width:100%;align-items:center;gap:16px;padding:22px 0;border:0;background:none;text-align:left;color:#7B88A2;transition:color .3s}
-.exb::before{content:"";flex:none;width:0;height:3px;margin-right:-16px;border-radius:2px;background:var(--red);transition:width .5s var(--ease),margin .5s var(--ease)}
-.ex.on .exb::before{width:30px;margin-right:0}
+.exb{position:relative;display:flex;width:100%;align-items:center;gap:16px;padding:22px 0;border:0;background:none;text-align:left;color:#7B88A2;transition:color .3s}
+.exb::before{content:"";position:absolute;left:0;top:50%;width:30px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.ex.on .exb::before{transform:scaleX(1)}
+.ex.on .exb .n{padding-left:46px;padding-right:0}
 .exb:hover,.ex.on .exb{color:var(--ink)}
-.exb .n{flex:1;min-width:0;font-family:var(--fd);font-weight:600;font-size:clamp(26px,3vw,46px);line-height:1.08;letter-spacing:-.035em}
+.exb .n{flex:1;min-width:0;padding-right:46px;font-family:var(--fd);font-weight:600;font-size:clamp(26px,3vw,46px);line-height:1.08;letter-spacing:-.035em;transition:padding .5s var(--ease)}
 .exb .k{font-size:14px;color:var(--muted);white-space:nowrap}
 .exd{display:none;padding-bottom:26px}
 .exd .rc{aspect-ratio:16/10}
@@ -244,10 +246,12 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 .prep li,.dlr{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--line);line-height:1.5}
 
 /* contact curtain */
-.kon{position:relative;isolation:isolate;overflow:hidden;background:var(--blue);color:#fff;scroll-margin-top:0}
+/* links to the contact block aim at this marker at the end of the page content: the block itself is pinned under the page, so it has no place of its own to scroll to */
+.end-s{height:1px;scroll-margin-top:24px}
+.kon{position:relative;isolation:isolate;overflow:hidden;background:var(--blue);color:#fff}
 .kon a{color:#fff}.kon a:hover{color:#D5E0F3}
 .kon .field{left:0;top:0;width:100%;height:100%}
-.kon-in{padding-block:clamp(64px,9vw,120px) 32px}
+.kon-in{padding-block:clamp(64px,min(9vw,14vh),120px) 32px}
 .kon-l{font-size:15px;color:#D5E0F3}
 .kon-tel{display:inline-flex;overflow:hidden;margin-top:6px;padding-bottom:.06em;font-family:var(--fd);font-weight:700;font-size:clamp(46px,min(15.2vw,27vh),222px);line-height:1;letter-spacing:-.045em;text-decoration:none;white-space:nowrap}
 .kon-tel span{display:inline-block}
@@ -314,7 +318,14 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
   .js .sc-g[data-step="0"] .lb{opacity:0;transform:scale(.95);pointer-events:none}
   .js .sc-g[data-step="1"] .la{opacity:0;transform:scale(1.05)}
 }
-@media (min-width:900px) and (min-height:700px){
+@media (min-width:861px){
+  .exb{padding-block:clamp(13px,2.3vh,22px)}
+  .exb .n{font-size:clamp(26px,min(3vw,5.6vh),46px)}
+  .exs.pin:not(.flat) .exg{position:sticky;top:var(--pin,104px)}
+  .exs.pin:not(.flat) .pvw{position:static}
+  .exs.pin:not(.flat) .ext{display:block;height:144vh}
+}
+@media (min-width:900px) and (min-height:600px){
   .world{background:var(--blue)}
   .world>.main{position:relative;z-index:2;background:var(--paper);border-radius:0 0 44px 44px;box-shadow:0 34px 60px -34px rgba(11,26,51,.55)}
   .world>.kon{position:sticky;bottom:0;z-index:1}
@@ -325,6 +336,7 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
   .sw{flex:1 1 100%}
   .anc{flex:1 1 100%;margin-left:0}
   .sec{scroll-margin-top:112px}
+  .end-s{scroll-margin-top:104px}
   .hero-g{grid-template-columns:minmax(0,1fr);align-items:start}
   .sc-g{display:block}
   .sc-step{min-height:0;padding-block:8px 28px}
@@ -333,14 +345,29 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
   .cg{height:auto}
   .q4{grid-template-columns:minmax(0,1fr)}
   .exg{grid-template-columns:minmax(0,1fr)}
-  .pvw,.exb .k{display:none}
+  .pvw{display:none}
+  .exb{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:5px 16px;padding:18px 0}
+  .exb .n{grid-column:1;padding-right:0}
+  .exb .k{grid-column:1;white-space:normal;transition:padding .5s var(--ease)}
+  .ex.on .exb .k{padding-left:46px}
+  .exb::before{top:calc(18px + .54em*1.0);margin-top:0;font-size:clamp(26px,3vw,46px)}
+  .exb::after{content:"";grid-column:2;grid-row:1/3;align-self:center;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:opacity .3s}
+  .ex.on .exb::after{opacity:0}
   .ex.on .exd{display:block}
   .stc{grid-template-columns:minmax(0,1fr);min-height:0;gap:22px}
   .mq-h span.o{-webkit-text-stroke-width:1.6px}
 }
 @media (max-width:1100px){.tl{display:none}.pm{display:block}}
 @media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.pv-b{grid-template-columns:minmax(0,1fr)}}
-@media (max-height:680px){.stc{position:relative;top:auto}}
+@media (max-width:350px){.sw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sw a{padding-inline:6px;font-size:13px}}
+@media (max-height:619px){.stc{position:relative;top:auto}}
+@media (min-width:861px) and (max-height:780px){.hero-f .rc{aspect-ratio:16/6.4}}
+@media (min-width:861px) and (max-height:700px){.pvw{top:92px}.pv .rc{aspect-ratio:16/8.4}}
+@media (min-width:861px) and (max-height:740px){.hero{padding-top:clamp(18px,4.2vh,40px)}.hero-g{margin-top:clamp(44px,7.4vh,60px)}.hero .h1{font-size:min(14.6vh,7.4vw,97px)}.hero .h1 .ln{display:inline-block;vertical-align:top}}
+@media (min-width:861px) and (max-height:700px){.top{padding-block:12px 4px}}
+.stk.flat .stc{position:relative;top:auto}
+.pvw.flat{position:relative;top:auto}
+.world>.kon.flat{position:relative;bottom:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 </style>
@@ -385,7 +412,7 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 <div class="hero-top">
 <canvas class="field" data-field data-red="bottom" aria-hidden="true"></canvas>
 <p class="hero-k"><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg>Centrum metabolického zdraví</p>
-<h1 class="h1"><span class="ln"><span>Změříme, co váha</span></span><span class="ln" style="--l:1"><span>neukáže.</span></span></h1>
+<h1 class="h1"><span class="ln"><span>Změříme, co váha</span></span> <span class="ln" style="--l:1"><span>neukáže.</span></span></h1>
 </div>
 <div class="hero-g">
 <div>
@@ -454,6 +481,7 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 
 <section class="sec w" id="cmz-vysetreni">
 <h2 class="h2 rl"><span class="ln"><span>Šest vyšetření,</span></span><span class="ln" style="--l:1"><span>jeden obraz těla.</span></span></h2>
+<div class="exs">
 <div class="exg">
 <div class="exl">
 <div class="ex on" data-e="0">
@@ -549,6 +577,8 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 </figcaption>
 </figure>
 </div>
+</div>
+<div class="ext" aria-hidden="true"></div>
 </div>
 </section>
 
@@ -688,11 +718,11 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 </div>
 </div>
 </section>
-<div class="end-s" aria-hidden="true" style="height:1px"></div>
+<div class="end-s" id="cmz-kontakt" aria-hidden="true"></div>
 
 </main>
 
-<section class="kon" id="cmz-kontakt">
+<section class="kon" id="cmz-kon">
 <canvas class="field" data-field data-dark data-red="top" aria-hidden="true"></canvas>
 <div class="w kon-in">
 <div class="kon-l">Objednání</div>
@@ -715,7 +745,7 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 <div class="hero-top">
 <canvas class="field" data-field data-red="bottom" aria-hidden="true"></canvas>
 <p class="hero-k"><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg>Ambulance sportovní medicíny</p>
-<h1 class="h1"><span class="ln"><span>Jak tělo zvládá</span></span><span class="ln" style="--l:1"><span>zátěž.</span></span></h1>
+<h1 class="h1"><span class="ln"><span>Jak tělo zvládá</span></span> <span class="ln" style="--l:1"><span>zátěž.</span></span></h1>
 </div>
 <div class="hero-g">
 <div>
@@ -776,11 +806,11 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 </div>
 </div>
 </section>
-<div class="end-s" aria-hidden="true" style="height:1px"></div>
+<div class="end-s" id="tv-kontakt" aria-hidden="true"></div>
 
 </main>
 
-<section class="kon" id="tv-kontakt">
+<section class="kon" id="tv-kon">
 <canvas class="field" data-field data-dark data-red="top" aria-hidden="true"></canvas>
 <div class="w kon-in">
 <div class="kon-l">Objednání</div>
@@ -807,7 +837,7 @@ function $$(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s));}
 function worldOf(h){return h.indexOf('tv')===0?'tv':'cmz';}
 function setWorld(w,animate,done){
   if(H.getAttribute('data-world')===w){if(done)done();return;}
-  function swap(){H.setAttribute('data-world',w);window.scrollTo({top:0,left:0,behavior:'instant'});}
+  function swap(){H.setAttribute('data-world',w);window.scrollTo({top:0,left:0,behavior:'instant'});fitSoon();}
   if(animate&&D.startViewTransition&&!reduce){
     var vt=D.startViewTransition(swap);
     vt.finished.then(function(){if(done)done();},function(){if(done)done();});
@@ -823,6 +853,36 @@ window.addEventListener('hashchange',function(){
   if(worldOf(h)!==H.getAttribute('data-world'))route(true);
 });
 route(false);
+
+/* pinned pieces pin only while they fit the window; otherwise they flow like normal content */
+var fitRaf=0;
+function fit(){
+  var vh=window.innerHeight;
+  $$('.stk').forEach(function(s){
+    var bad=false;
+    $$('.stc',s).forEach(function(c,i){if(c.offsetHeight>vh-(92+i*18)-12)bad=true;});
+    s.classList.toggle('flat',bad);
+  });
+  $$('.exs').forEach(function(x){
+    var g=x.querySelector('.exg');if(!g||!g.offsetHeight)return;
+    var free=vh-68-g.offsetHeight;
+    x.classList.toggle('flat',free<20);
+    x.style.setProperty('--pin',Math.round(68+Math.max(10,free/2))+'px');
+  });
+  $$('.pvw').forEach(function(p){
+    var t=parseFloat(getComputedStyle(p).top);if(isNaN(t))t=104;
+    p.classList.toggle('flat',p.offsetHeight>vh-t-8);
+  });
+  $$('.kon').forEach(function(k){
+    var inn=k.querySelector('.kon-in'),pad=inn?parseFloat(getComputedStyle(inn).paddingTop)||0:0;
+    k.classList.toggle('flat',k.offsetHeight-pad>vh-80);
+  });
+}
+function fitSoon(){cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fit);}
+fit();
+window.addEventListener('resize',fitSoon);
+window.addEventListener('load',fit);
+if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);
 
 /* sticky bar gets a surface once it sticks */
 var nav=D.getElementById('nav'),sent=D.getElementById('nav-s');
@@ -860,7 +920,7 @@ if('IntersectionObserver' in window){
 
   /* the contact block sits pinned under the page, so a marker at the end of the page tells when it shows */
   $$('.end-s').forEach(function(s){
-    var kon=s.closest('.world').querySelector('.kon'),a=links[kon.id],tel=kon.querySelector('.kon-tel'),cv=kon.querySelector('canvas'),prev=null,shown=false;
+    var kon=s.closest('.world').querySelector('.kon'),a=links[s.id],tel=kon.querySelector('.kon-tel'),cv=kon.querySelector('canvas'),prev=null,shown=false;
     new IntersectionObserver(function(es){
       var e=es[0],now=e.isIntersecting||e.boundingClientRect.top<0;
       if(now===shown)return;shown=now;
@@ -926,10 +986,38 @@ if(cg){
 function setEx(i){$$('[data-e]').forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-e')===i);});
   $$('[data-p]').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-p')===i?'true':'false');});}
 $$('[data-p]').forEach(function(b){
-  var i=+b.getAttribute('data-p');
-  b.addEventListener('click',function(){setEx(i);});
-  if(canHover)b.addEventListener('pointerenter',function(){setEx(i);});
+  b.addEventListener('click',function(){setEx(+b.getAttribute('data-p'));});
 });
+/* the pointer picks an exam only when it really moves, not when the page scrolls under it */
+if(canHover){
+  var lx=-1,ly=-1;
+  D.addEventListener('pointermove',function(e){
+    var moved=e.clientX!==lx||e.clientY!==ly;lx=e.clientX;ly=e.clientY;
+    if(!moved||e.pointerType==='touch')return;
+    var b=e.target&&e.target.closest?e.target.closest('[data-p]'):null;
+    if(b&&b.getAttribute('aria-pressed')!=='true')setEx(+b.getAttribute('data-p'));
+  },{passive:true});
+}
+
+/* while the index is pinned, scrolling walks through the six exams; the pointer can still pick one */
+(function(){
+  var exs=D.querySelector('.exs'),grid=exs&&exs.querySelector('.exg'),room=exs&&exs.querySelector('.ext');
+  if(!grid||!room||reduce||!('IntersectionObserver' in window))return;
+  exs.classList.add('pin');
+  var n=$$('.ex',exs).length,cur=-1,raf=0;
+  function tick(){
+    raf=requestAnimationFrame(tick);
+    var len=room.offsetHeight;
+    if(!len)return;
+    var d=(parseFloat(getComputedStyle(grid).top)||0)-exs.getBoundingClientRect().top;
+    var i=Math.max(0,Math.min(n-1,Math.floor(d/(len/n))));
+    if(i!==cur){cur=i;setEx(i);}
+  }
+  new IntersectionObserver(function(es){
+    cancelAnimationFrame(raf);
+    if(es[0].isIntersecting)raf=requestAnimationFrame(tick);
+  }).observe(exs);
+})();
 
 /* primary buttons lean toward the pointer */
 if(canHover&&!reduce){
