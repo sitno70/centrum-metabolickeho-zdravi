@@ -158,7 +158,6 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 /* exams index */
 .exg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start;margin-top:clamp(32px,4.5vw,72px)}
 .exl{border-bottom:1px solid var(--line)}
-.ext{display:none}
 .ex{border-top:1px solid var(--line)}
 .exb{position:relative;display:flex;width:100%;align-items:center;gap:16px;padding:22px 0;border:0;background:none;text-align:left;color:#7B88A2;transition:color .3s}
 .exb::before{content:"";position:absolute;left:0;top:50%;width:30px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
@@ -178,18 +177,26 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 .fx dd{margin:0;color:var(--ink2)}
 .exm{margin-top:12px;font-size:15px}
 .exm a{font-weight:600}
-.pvw{position:sticky;top:calc(var(--nh) + 36px);display:grid}
-.pv{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s}
-.pv.on{visibility:visible;opacity:1}
-.pv .rc{height:clamp(160px,28vh,320px)}
-.pv.on .rc{animation:clipIn .9s var(--ease) both}
-.pv.on .rc img{animation:zoomOut 1.4s var(--ease) both}
-.pv-b{display:block;margin-top:20px}
-.pv-h{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.pv-h .trc{flex:none;width:150px}
-.pv-b .cap{display:block;margin-top:14px}
+.pvw{min-width:0}
+.pv{scroll-margin-top:calc(var(--nh) + 28px)}
+.pv+.pv{margin-top:clamp(72px,9vw,128px)}
+.pv-f{margin:0}
+.pv .rc{aspect-ratio:16/9;max-height:min(400px,52vh)}
+.pv-f .cap{display:block}
+.pv-b{margin-top:22px}
+.pv-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.pv-h .trc{flex:none;width:150px;margin-bottom:4px}
 .pv-k{display:block;font-size:14px;font-weight:600;color:var(--blue)}
-.pv-t{margin-top:10px;font-size:17px;line-height:1.55;color:var(--ink2)}
+.pv-n{margin:6px 0 0;font-family:var(--fd);font-weight:600;font-size:clamp(26px,2.5vw,36px);line-height:1.08;letter-spacing:-.035em}
+.pv-t{margin-top:16px;font-size:17px;line-height:1.55;color:var(--ink2)}
+.xg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(20px,3vw,44px);margin-top:22px}
+.exd .xg-t,.xg-t{margin:0;font-size:14px;font-weight:600;color:var(--blue)}
+.xg ul{list-style:none;margin:10px 0 0;padding:0;font-size:15px;line-height:1.45;color:var(--ink2)}
+.xg li{position:relative;padding-left:18px}
+.xg li+li{margin-top:7px}
+.xg li::before{content:"";position:absolute;left:0;top:.68em;width:9px;height:2px;border-radius:1px;background:var(--blue);opacity:.5}
+.exd .xa,.xa{margin-top:18px;font-size:15px;line-height:1.55;color:var(--ink2)}
+@media (max-width:560px){.xg{grid-template-columns:minmax(0,1fr)}}
 .trc{display:block;width:100%;height:auto;overflow:visible}
 .tp{fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 .tp.t2{stroke:var(--red)}.tp.tn{stroke-width:1.2;opacity:.55}
@@ -201,11 +208,11 @@ html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="
 .tf.t2{fill:var(--red)}
 .to{fill:none;stroke:var(--blue);stroke-width:1.4}
 .td{fill:var(--red);transform-box:fill-box;transform-origin:50% 50%}
-.on .tp{animation:draw 1.5s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.12s)}
-.on .tb{animation:growX .9s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.09s)}
-.on .tv{animation:growY .5s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.022s)}
-.on .tf{animation:growY 1s var(--ease) both;animation-delay:calc(.3s + var(--d,0)*.1s)}
-.on .td{animation:pop .5s var(--ease) 1.2s both}
+.on .tp,.pv-b.in .tp{animation:draw 1.5s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.12s)}
+.on .tb,.pv-b.in .tb{animation:growX .9s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.09s)}
+.on .tv,.pv-b.in .tv{animation:growY .5s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.022s)}
+.on .tf,.pv-b.in .tf{animation:growY 1s var(--ease) both;animation-delay:calc(.3s + var(--d,0)*.1s)}
+.on .td,.pv-b.in .td{animation:pop .5s var(--ease) 1.2s both}
 
 /* steps: sticky stack */
 .stk{list-style:none;margin:clamp(32px,4.5vw,72px) 0 0;padding:0}
@@ -400,9 +407,9 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 @media (min-width:861px){
   .exb{padding-block:clamp(13px,2.3vh,22px)}
   .exb .n{font-size:clamp(26px,min(3vw,5.6vh),46px)}
-  .exs.pin:not(.flat) .exg{position:sticky;top:var(--pin,104px)}
-  .exs.pin:not(.flat) .pvw{position:static}
-  .exs.pin:not(.flat) .ext{display:block;height:180vh}
+  .exl{position:sticky;top:calc(var(--nh) + 28px)}
+  .exl.flat{position:static}
+  .pvw .pv:last-child{min-height:var(--exl,0px)}
 }
 @media (min-width:900px) and (min-height:600px){
   .world{background:var(--blue)}
@@ -437,11 +444,9 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 @media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
 @media (max-height:619px){.stc{position:relative;top:auto}}
 @media (min-width:861px) and (max-height:780px){.hero-f .rc{aspect-ratio:16/6.4}}
-@media (min-width:861px) and (max-height:700px){.pvw{top:calc(var(--nh) + 24px)}}
 @media (min-width:861px) and (max-height:740px){.hero{padding-top:clamp(18px,4.2vh,40px)}.hero-g{margin-top:clamp(44px,7.4vh,60px)}.hero .h1{font-size:min(14.6vh,7.4vw,97px)}.hero .h1 .ln{display:inline-block;vertical-align:top}}
 @media (min-width:861px) and (max-height:700px){.top{padding-block:12px 4px}}
 .stk.flat .stc{position:relative;top:auto}
-.pvw.flat{position:relative;top:auto}
 .world>.kon.flat{position:relative;bottom:auto}
 /* the bar with the two full names: it tightens first, drops the button next and only then wraps */
 @media (max-width:1239px){
@@ -575,28 +580,27 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div class="mq-t"><div class="mq-h"><span>InBody</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Kalorimetrie</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>DEXA</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Hand grip</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>Spiroergometrie</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Laboratoř</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg></div><div class="mq-h"><span>InBody</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Kalorimetrie</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>DEXA</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Hand grip</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>Spiroergometrie</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Laboratoř</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg></div></div></div>
+<div class="mq" aria-hidden="true"><div class="mq-t"><div class="mq-h"><span>InBody</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Kalorimetrie</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>DEXA</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Handgrip</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>Spiroergometrie</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Laboratoř</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg></div><div class="mq-h"><span>InBody</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Kalorimetrie</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>DEXA</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Handgrip</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>Spiroergometrie</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span class=o>Laboratoř</span><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg></div></div></div>
 
 <section class="sec w" id="cmz-vysetreni">
 <h2 class="h2 rl"><span class="ln"><span>Prováděná vyšetření</span></span></h2>
-<div class="exs">
 <div class="exg">
 <div class="exl">
 <div class="ex on" data-e="0">
 <button type="button" class="exb" data-p="0" aria-pressed="true"><span class="n">InBody 970S</span><span class="k">Složení těla</span></button>
 <div class="exd">
 <div class="rc"><img src="inbody.jpg" alt="Pacientka stojí naboso na analyzátoru složení těla a drží madla" loading="lazy" style="object-position:58% 50%"></div>
-<p>Analyzuje složení těla, rozložení tělesné vody, podíl viscerálního tuku a&nbsp;tělesný somatotyp. Navrhne i&nbsp;možnosti úpravy, například redukci tukové tkáně nebo zachování objemu svalové tkáně. Postavíte se bosí na váhu a&nbsp;uchopíte madla.</p>
-<dl class="fx"><div><dt>Jak dlouho</dt><dd>Výsledek je k&nbsp;dispozici za pár okamžiků.</dd></div><div><dt>Příprava</dt><dd>Pokud máte kardiostimulátor, řekněte nám to předem.</dd></div><div><dt>Výsledek</dt><dd>Můžete jej konzultovat s&nbsp;nutriční terapeutkou, případně podle zvoleného vyšetření s&nbsp;lékařem.</dd></div></dl>
+<p>Neinvazivní vyšetření složení těla pomocí bioelektrické impedanční analýzy (BIA). Využívá průchod slabého, pro organismus bezpečného elektrického proudu tělem a&nbsp;měří odpor jednotlivých tkání.</p>
+<div class="xg"><div><p class="xg-t">Co hodnotí</p><ul><li>Celková tělesná voda</li><li>Intracelulární a&nbsp;extracelulární voda</li><li>Tuková hmota (BFM) a&nbsp;procento tělesného tuku (PBF)</li><li>Svalová hmota (SMM)</li><li>Beztuková hmota (FFM)</li><li>Viscerální tuk</li><li>Segmentální analýza: rozložení svalové a&nbsp;tukové hmoty v&nbsp;jednotlivých částech těla (horní a&nbsp;dolní končetiny, trup)</li></ul></div><div><p class="xg-t">K&nbsp;čemu slouží</p><ul><li>Hodnocení nutričního stavu a&nbsp;obezity</li><li>Rozlišení nadměrného množství tuku a&nbsp;nízké svalové hmoty</li><li>Diagnostika rizika sarkopenické obezity</li><li>Sledování efektu redukce hmotnosti a&nbsp;pohybové intervence</li><li>Kontrola změn hydratace</li></ul></div></div><p class="xa">Přístroj určí také tělesný somatotyp a&nbsp;navrhne možnosti úpravy, například redukci tukové tkáně nebo zachování objemu svalové tkáně.</p><dl class="fx"><div><dt>Jak dlouho</dt><dd>Výsledek je k&nbsp;dispozici za pár okamžiků.</dd></div><div><dt>Příprava</dt><dd>Pokud máte kardiostimulátor, řekněte nám to předem.</dd></div><div><dt>Opakování</dt><dd>Měření je vhodné vždy opakovat za stejných podmínek: v&nbsp;podobnou denní dobu a&nbsp;s&nbsp;podobným množstvím jídla a&nbsp;pití před testem.</dd></div><div><dt>Výsledek</dt><dd>Můžete jej konzultovat s&nbsp;nutriční terapeutkou, případně podle zvoleného vyšetření s&nbsp;lékařem.</dd></div></dl>
 <div class="exd-t"><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><rect class="tb" x="0" y="4" width="150" height="7" rx="3.5" style="--d:0"/><rect class="tb" x="0" y="18" width="128" height="7" rx="3.5" style="--d:1"/><rect class="tb t2" x="0" y="32" width="214" height="7" rx="3.5" style="--d:2"/><rect class="tb" x="0" y="46" width="176" height="7" rx="3.5" style="--d:3"/><rect class="tb" x="0" y="60" width="160" height="7" rx="3.5" style="--d:4"/></svg></div>
 </div>
 </div>
 <div class="ex" data-e="1">
 <button type="button" class="exb" data-p="1" aria-pressed="false"><span class="n">Nepřímá kalorimetrie</span><span class="k">Klidový metabolismus</span></button>
 <div class="exd">
-<div class="rc"><img src="kalorimetrie.jpg" alt="Pacient v klidu odpočívá v křesle a dýchá do masky kalorimetru" loading="lazy" style=""></div>
+<div class="rc"><img src="kalorimetrie.jpg" alt="Pacientka leží v klidu na lehátku přikrytá dekou a dýchá do masky kalorimetru" loading="lazy" style=""></div>
 <p>Změří, kolik energie vaše tělo spálí v&nbsp;klidu a&nbsp;v&nbsp;jakém poměru spaluje tuky a&nbsp;sacharidy. Pohodlně odpočíváte a&nbsp;dýcháte do masky, přístroj průběžně analyzuje vdechovaný a&nbsp;vydechovaný vzduch.</p>
-<dl class="fx"><div><dt>Jak dlouho</dt><dd>Asi 30&nbsp;minut: krátký odpočinek a&nbsp;20 až 25&nbsp;minut měření. <span class="ph">ověřit</span></dd></div><div><dt>Příprava</dt><dd>Přijďte ráno nalačno, 10 až 12&nbsp;hodin bez jídla a&nbsp;slazených nápojů. Pít můžete jen vodu. Den předem a&nbsp;ráno před vyšetřením vynechte kávu a&nbsp;cigarety, den předem také náročný trénink. <span class="ph">ověřit</span></dd></div><div><dt>Výsledek</dt><dd>Spolu s&nbsp;ostatními testy jej s&nbsp;vámi zhodnotí lékař, který vás k&nbsp;nám odeslal, nebo lékař centra.</dd></div></dl>
+<dl class="fx"><div><dt>Průběh</dt><dd>Měření probíhá vleže, v&nbsp;klidném prostředí. Dýcháte do masky, která obepíná nos i&nbsp;ústa. Během testu nemluvíte a&nbsp;nehýbete se, pro pohodlí vás přikryjeme dekou.</dd></div><div><dt>Jak dlouho</dt><dd>Celkem 40 až 45&nbsp;minut: příprava na místě asi 15&nbsp;minut, vlastní měření 20 až 25&nbsp;minut.</dd></div><div><dt>Příprava</dt><dd>Přijďte ráno nalačno, 10 až 12&nbsp;hodin bez jídla a&nbsp;slazených nápojů. Pít můžete jen vodu. Den předem a&nbsp;ráno před vyšetřením vynechte kávu a&nbsp;cigarety, den předem také náročný trénink.</dd></div><div><dt>Výsledek</dt><dd>Spolu s&nbsp;ostatními testy jej s&nbsp;vámi probere odesílající lékař. Pokud jste se objednali sami, pak jeden z&nbsp;lékařů centra.</dd></div></dl>
 <div class="exd-t"><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp" pathLength="1" d="M0.0 24.0 C2.0 25.3 8.0 29.9 12.0 31.8 C16.0 33.6 20.0 35.0 24.0 35.0 C28.0 35.0 32.0 33.6 36.0 31.8 C40.0 29.9 44.0 26.6 48.0 24.0 C52.0 21.4 56.0 18.1 60.0 16.2 C64.0 14.4 68.0 13.0 72.0 13.0 C76.0 13.0 80.0 14.4 84.0 16.2 C88.0 18.1 92.0 21.4 96.0 24.0 C100.0 26.6 104.0 29.9 108.0 31.8 C112.0 33.6 116.0 35.0 120.0 35.0 C124.0 35.0 128.0 33.6 132.0 31.8 C136.0 29.9 140.0 26.6 144.0 24.0 C148.0 21.4 152.0 18.1 156.0 16.2 C160.0 14.4 164.0 13.0 168.0 13.0 C172.0 13.0 176.0 14.4 180.0 16.2 C184.0 18.1 188.0 21.4 192.0 24.0 C196.0 26.6 200.0 29.9 204.0 31.8 C208.0 33.6 212.0 35.0 216.0 35.0 C220.0 35.0 224.0 33.6 228.0 31.8 C232.0 29.9 238.0 25.3 240.0 24.0"/><path class="tp t2" pathLength="1" d="M0.0 58.7 C2.0 58.9 8.0 60.2 12.0 59.8 C16.0 59.4 20.0 57.9 24.0 56.3 C28.0 54.7 32.0 52.1 36.0 50.3 C40.0 48.5 44.0 46.3 48.0 45.3 C52.0 44.2 56.0 43.8 60.0 44.2 C64.0 44.6 68.0 46.1 72.0 47.7 C76.0 49.3 80.0 51.9 84.0 53.7 C88.0 55.5 92.0 57.7 96.0 58.7 C100.0 59.8 104.0 60.2 108.0 59.8 C112.0 59.4 116.0 57.9 120.0 56.3 C124.0 54.7 128.0 52.1 132.0 50.3 C136.0 48.5 140.0 46.3 144.0 45.3 C148.0 44.2 152.0 43.8 156.0 44.2 C160.0 44.6 164.0 46.1 168.0 47.7 C172.0 49.3 176.0 51.9 180.0 53.7 C184.0 55.5 188.0 57.7 192.0 58.7 C196.0 59.8 200.0 60.2 204.0 59.8 C208.0 59.4 212.0 57.9 216.0 56.3 C220.0 54.7 224.0 52.1 228.0 50.3 C232.0 48.5 238.0 46.1 240.0 45.3" style="--d:2"/></svg></div>
 </div>
 </div>
@@ -605,25 +609,25 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 <div class="exd">
 <div class="rc"><img src="dxa.jpg" alt="Pacientka leží na stole celotělového přístroje DEXA" loading="lazy" style=""></div>
 <p>Rentgenové vyšetření s&nbsp;velmi nízkou dávkou záření. Rozliší kosti, svaly a&nbsp;tuk v&nbsp;každé části těla, i&nbsp;tuk uložený kolem orgánů. Během snímání ležíte v&nbsp;klidu na zádech.</p>
-<dl class="fx"><div><dt>Kde</dt><dd>Denzitometrie, radiodiagnostické oddělení, budova E, 3.&nbsp;NP. <span class="ph">ověřit</span></dd></div><div><dt>Jak dlouho</dt><dd>Samotné snímání trvá několik minut, celá návštěva asi 15&nbsp;minut. <span class="ph">ověřit</span></dd></div><div><dt>Příprava</dt><dd>Zvláštní příprava není nutná. <span class="ph">ověřit</span> Vezměte si pohodlné oblečení bez kovových částí. Těhotenství nebo nedávné vyšetření s&nbsp;kontrastní látkou nám oznamte předem.</dd></div><div><dt>Výsledek</dt><dd>Podle zvoleného vyšetření vám výsledek vydá sestra, nebo jej s&nbsp;vámi probere nutriční terapeutka či lékař.</dd></div></dl>
+<dl class="fx"><div><dt>Kde</dt><dd>Denzitometrie, radiodiagnostické oddělení, budova E, 3.&nbsp;NP.</dd></div><div><dt>Jak dlouho</dt><dd>Samotné snímání trvá několik minut, celá návštěva asi 15&nbsp;minut. <span class="ph">ověřit</span></dd></div><div><dt>Příprava</dt><dd>Zvláštní příprava není nutná. Vezměte si pohodlné oblečení bez kovových částí. Těhotenství nebo nedávné vyšetření s&nbsp;kontrastní látkou nám oznamte předem.</dd></div><div><dt>Výsledek</dt><dd>Podle zvoleného vyšetření vám výsledek vydá sestra, nebo jej s&nbsp;vámi probere nutriční terapeutka či lékař.</dd></div></dl>
 <div class="exd-t"><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><line class="tv" x1="12" x2="12" y1="24.5" y2="47.5" style="--d:1"/><line class="tv" x1="18" x2="18" y1="22.1" y2="49.9" style="--d:2"/><line class="tv" x1="24" x2="24" y1="22.6" y2="49.4" style="--d:3"/><line class="tv" x1="30" x2="30" y1="26.2" y2="45.8" style="--d:4"/><line class="tv" x1="36" x2="36" y1="31.5" y2="40.5" style="--d:5"/><line class="tv" x1="42" x2="42" y1="16.0" y2="56.0" style="--d:6"/><line class="tv" x1="48" x2="48" y1="16.6" y2="55.4" style="--d:7"/><line class="tv" x1="54" x2="54" y1="17.1" y2="54.9" style="--d:8"/><line class="tv" x1="60" x2="60" y1="17.7" y2="54.3" style="--d:9"/><line class="tv" x1="66" x2="66" y1="18.2" y2="53.8" style="--d:10"/><line class="tv" x1="72" x2="72" y1="18.8" y2="53.2" style="--d:11"/><line class="tv" x1="78" x2="78" y1="19.3" y2="52.7" style="--d:12"/><line class="tv" x1="84" x2="84" y1="19.9" y2="52.1" style="--d:13"/><line class="tv" x1="90" x2="90" y1="20.4" y2="51.6" style="--d:14"/><line class="tv" x1="96" x2="96" y1="21.0" y2="51.0" style="--d:15"/><line class="tv" x1="102" x2="102" y1="20.2" y2="51.8" style="--d:16"/><line class="tv" x1="108" x2="108" y1="19.4" y2="52.6" style="--d:17"/><line class="tv" x1="114" x2="114" y1="18.5" y2="53.5" style="--d:18"/><line class="tv" x1="120" x2="120" y1="19.2" y2="52.8" style="--d:19"/><line class="tv" x1="126" x2="126" y1="19.8" y2="52.2" style="--d:20"/><line class="tv" x1="132" x2="132" y1="20.4" y2="51.6" style="--d:21"/><line class="tv" x1="138" x2="138" y1="21.0" y2="51.0" style="--d:22"/><line class="tv" x1="144" x2="144" y1="21.6" y2="50.4" style="--d:23"/><line class="tv" x1="150" x2="150" y1="22.3" y2="49.7" style="--d:24"/><line class="tv" x1="156" x2="156" y1="22.9" y2="49.1" style="--d:25"/><line class="tv" x1="162" x2="162" y1="23.5" y2="48.5" style="--d:26"/><line class="tv" x1="168" x2="168" y1="24.1" y2="47.9" style="--d:27"/><line class="tv" x1="174" x2="174" y1="24.7" y2="47.3" style="--d:28"/><line class="tv" x1="180" x2="180" y1="25.3" y2="46.7" style="--d:29"/><line class="tv" x1="186" x2="186" y1="25.9" y2="46.1" style="--d:30"/><line class="tv" x1="192" x2="192" y1="26.5" y2="45.5" style="--d:31"/><line class="tv" x1="198" x2="198" y1="27.1" y2="44.9" style="--d:32"/><line class="tv" x1="204" x2="204" y1="27.8" y2="44.2" style="--d:33"/><line class="tv" x1="210" x2="210" y1="28.4" y2="43.6" style="--d:34"/><line class="tv" x1="216" x2="216" y1="29.0" y2="43.0" style="--d:35"/><line class="tv" x1="222" x2="222" y1="29.6" y2="42.4" style="--d:36"/><line class="tv" x1="228" x2="228" y1="28.0" y2="44.0" style="--d:37"/><line class="tv" x1="234" x2="234" y1="28.0" y2="44.0" style="--d:38"/><line class="tv t2" x1="150" x2="150" y1="3" y2="69" style="--d:24"/></svg></div>
 </div>
 </div>
 <div class="ex" data-e="3">
-<button type="button" class="exb" data-p="3" aria-pressed="false"><span class="n">Hand grip</span><span class="k">Svalová síla</span></button>
+<button type="button" class="exb" data-p="3" aria-pressed="false"><span class="n">Handgrip</span><span class="k">Svalová síla</span></button>
 <div class="exd">
 <div class="rc"><img src="handgrip.jpg" alt="Ruka pacienta svírá digitální měřič síly stisku" loading="lazy" style=""></div>
-<p>Test síly stisku ruky měřičem Kern MAP. Krátké měření, které vypovídá o&nbsp;svalové síle celého těla.</p>
-
+<p>Rychlé neinvazivní vyšetření síly stisku ruky pomocí ručního dynamometru (u&nbsp;nás Kern MAP). Jde o&nbsp;nepřímý ukazatel svalové síly, funkčního stavu kosterního svalstva a&nbsp;nutričního stavu pacienta.</p>
+<div class="xg"><div><p class="xg-t">Co pomáhá hodnotit</p><ul><li>Svalovou slabost a&nbsp;riziko sarkopenie</li><li>Malnutrici a&nbsp;nutriční stav</li><li>Funkční zdatnost a&nbsp;fyzickou výkonnost</li><li>Efekt nutriční a&nbsp;pohybové intervence</li></ul></div><div><p class="xg-t">Jak probíhá</p><ul><li>Vsedě, loket v&nbsp;úhlu 90°</li><li>Maximální stisk dynamometru po dobu 3 až 5&nbsp;sekund</li><li>Tři pokusy, počítá se maximum</li></ul></div></div><dl class="fx"><div><dt>Hodnocení</dt><dd>Snížená svalová síla: u&nbsp;mužů pod 27&nbsp;kg, u&nbsp;žen pod 16&nbsp;kg.</dd></div></dl>
 <div class="exd-t"><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp" pathLength="1" d="M0.0 64.0 C3.3 63.7 13.3 67.0 20.0 62.0 C26.7 57.0 34.0 42.2 40.0 34.0 C46.0 25.8 50.7 17.2 56.0 13.0 C61.3 8.8 66.0 9.0 72.0 9.0 C78.0 9.0 85.3 12.8 92.0 13.0 C98.7 13.2 105.3 9.8 112.0 10.0 C118.7 10.2 125.3 13.7 132.0 14.0 C138.7 14.3 145.7 10.7 152.0 12.0 C158.3 13.3 163.7 15.7 170.0 22.0 C176.3 28.3 183.0 43.3 190.0 50.0 C197.0 56.7 203.7 59.7 212.0 62.0 C220.3 64.3 235.3 63.7 240.0 64.0"/><circle class="td" cx="72" cy="9" r="4.5"/></svg></div>
 </div>
 </div>
 <div class="ex" data-e="4">
 <button type="button" class="exb" data-p="4" aria-pressed="false"><span class="n">Spiroergometrie</span><span class="k">Zdatnost srdce a&nbsp;plic</span></button>
 <div class="exd">
-<div class="rc"><img src="behatko-siroke.jpg" alt="Ovládací panel běhátka Rodby ve vyšetřovně" loading="lazy" style=""></div>
-<p>Zátěžový test na běhátku Rodby nebo na kole s&nbsp;dýchací maskou. Ukáže, jak srdce a&nbsp;plíce zvládají zátěž.</p>
-<p class="exm"><a href="#tv-spiro">Podrobně v&nbsp;části Tělovýchovné lékařství</a></p>
+<div class="rc"><img src="ergometr.jpg" alt="Pacient s dýchací maskou šlape na bicyklovém ergometru, sestra sleduje EKG na monitoru" loading="lazy" style=""></div>
+<p>Zátěžový test na bicyklovém ergometru s&nbsp;maskou nebo náustkem, kterým posuzujeme reakci kardiorespiračního systému na zátěž. Hodnotíme reakci tepové frekvence a&nbsp;krevního tlaku, subjektivní obtíže, změny na EKG a&nbsp;případný výskyt arytmií. Stanovíme celkovou výkonnost (VO<sub>2</sub>max) a&nbsp;doporučíme tréninkové tepové frekvence.</p>
+<dl class="fx"><div><dt>Jak dlouho</dt><dd>S&nbsp;přípravou 35 až 45&nbsp;minut, vlastní zátěž trvá do 12&nbsp;minut.</dd></div></dl><p class="exm"><a href="#tv-spiro">Podrobně v&nbsp;části Tělovýchovné lékařství</a></p>
 <div class="exd-t"><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp tn" pathLength="1" d="M0 64H30V56H60V48H90V40H120V32H150V24H180V16H240"/><path class="tp t2" pathLength="1" d="M0.0 62.0 C6.7 61.5 26.7 60.7 40.0 59.0 C53.3 57.3 66.7 54.8 80.0 52.0 C93.3 49.2 106.7 45.7 120.0 42.0 C133.3 38.3 146.7 33.8 160.0 30.0 C173.3 26.2 186.7 22.0 200.0 19.0 C213.3 16.0 233.3 13.2 240.0 12.0" style="--d:2"/></svg></div>
 </div>
 </div>
@@ -638,63 +642,73 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 </div>
 </div>
 <div class="pvw">
-<figure class="pv on" data-e="0">
-<div class="rc"><img src="inbody.jpg" alt="Pacientka stojí naboso na analyzátoru složení těla a drží madla" loading="lazy" style="object-position:58% 50%"></div>
-<figcaption class="pv-b">
-<div class="pv-h"><span class="pv-k">Složení těla</span><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><rect class="tb" x="0" y="4" width="150" height="7" rx="3.5" style="--d:0"/><rect class="tb" x="0" y="18" width="128" height="7" rx="3.5" style="--d:1"/><rect class="tb t2" x="0" y="32" width="214" height="7" rx="3.5" style="--d:2"/><rect class="tb" x="0" y="46" width="176" height="7" rx="3.5" style="--d:3"/><rect class="tb" x="0" y="60" width="160" height="7" rx="3.5" style="--d:4"/></svg></div>
-<p class="pv-t">Analyzuje složení těla, rozložení tělesné vody, podíl viscerálního tuku a&nbsp;tělesný somatotyp. Navrhne i&nbsp;možnosti úpravy, například redukci tukové tkáně nebo zachování objemu svalové tkáně. Postavíte se bosí na váhu a&nbsp;uchopíte madla.</p>
-<dl class="fx"><div><dt>Jak dlouho</dt><dd>Výsledek je k&nbsp;dispozici za pár okamžiků.</dd></div><div><dt>Příprava</dt><dd>Pokud máte kardiostimulátor, řekněte nám to předem.</dd></div><div><dt>Výsledek</dt><dd>Můžete jej konzultovat s&nbsp;nutriční terapeutkou, případně podle zvoleného vyšetření s&nbsp;lékařem.</dd></div></dl>
-<span class="cap">Ilustrační fotografie</span>
-</figcaption>
+<article class="pv" data-e="0">
+<figure class="pv-f">
+<div class="rc rci"><img src="inbody.jpg" alt="Pacientka stojí naboso na analyzátoru složení těla a drží madla" loading="lazy" style="object-position:58% 50%"></div>
+<figcaption class="cap">Ilustrační fotografie</figcaption>
 </figure>
-<figure class="pv" data-e="1">
-<div class="rc"><img src="kalorimetrie.jpg" alt="Pacient v klidu odpočívá v křesle a dýchá do masky kalorimetru" loading="lazy" style=""></div>
-<figcaption class="pv-b">
-<div class="pv-h"><span class="pv-k">Klidový metabolismus</span><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp" pathLength="1" d="M0.0 24.0 C2.0 25.3 8.0 29.9 12.0 31.8 C16.0 33.6 20.0 35.0 24.0 35.0 C28.0 35.0 32.0 33.6 36.0 31.8 C40.0 29.9 44.0 26.6 48.0 24.0 C52.0 21.4 56.0 18.1 60.0 16.2 C64.0 14.4 68.0 13.0 72.0 13.0 C76.0 13.0 80.0 14.4 84.0 16.2 C88.0 18.1 92.0 21.4 96.0 24.0 C100.0 26.6 104.0 29.9 108.0 31.8 C112.0 33.6 116.0 35.0 120.0 35.0 C124.0 35.0 128.0 33.6 132.0 31.8 C136.0 29.9 140.0 26.6 144.0 24.0 C148.0 21.4 152.0 18.1 156.0 16.2 C160.0 14.4 164.0 13.0 168.0 13.0 C172.0 13.0 176.0 14.4 180.0 16.2 C184.0 18.1 188.0 21.4 192.0 24.0 C196.0 26.6 200.0 29.9 204.0 31.8 C208.0 33.6 212.0 35.0 216.0 35.0 C220.0 35.0 224.0 33.6 228.0 31.8 C232.0 29.9 238.0 25.3 240.0 24.0"/><path class="tp t2" pathLength="1" d="M0.0 58.7 C2.0 58.9 8.0 60.2 12.0 59.8 C16.0 59.4 20.0 57.9 24.0 56.3 C28.0 54.7 32.0 52.1 36.0 50.3 C40.0 48.5 44.0 46.3 48.0 45.3 C52.0 44.2 56.0 43.8 60.0 44.2 C64.0 44.6 68.0 46.1 72.0 47.7 C76.0 49.3 80.0 51.9 84.0 53.7 C88.0 55.5 92.0 57.7 96.0 58.7 C100.0 59.8 104.0 60.2 108.0 59.8 C112.0 59.4 116.0 57.9 120.0 56.3 C124.0 54.7 128.0 52.1 132.0 50.3 C136.0 48.5 140.0 46.3 144.0 45.3 C148.0 44.2 152.0 43.8 156.0 44.2 C160.0 44.6 164.0 46.1 168.0 47.7 C172.0 49.3 176.0 51.9 180.0 53.7 C184.0 55.5 188.0 57.7 192.0 58.7 C196.0 59.8 200.0 60.2 204.0 59.8 C208.0 59.4 212.0 57.9 216.0 56.3 C220.0 54.7 224.0 52.1 228.0 50.3 C232.0 48.5 238.0 46.1 240.0 45.3" style="--d:2"/></svg></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Složení těla</span><h3 class="pv-n">InBody 970S</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><rect class="tb" x="0" y="4" width="150" height="7" rx="3.5" style="--d:0"/><rect class="tb" x="0" y="18" width="128" height="7" rx="3.5" style="--d:1"/><rect class="tb t2" x="0" y="32" width="214" height="7" rx="3.5" style="--d:2"/><rect class="tb" x="0" y="46" width="176" height="7" rx="3.5" style="--d:3"/><rect class="tb" x="0" y="60" width="160" height="7" rx="3.5" style="--d:4"/></svg></div>
+<p class="pv-t">Neinvazivní vyšetření složení těla pomocí bioelektrické impedanční analýzy (BIA). Využívá průchod slabého, pro organismus bezpečného elektrického proudu tělem a&nbsp;měří odpor jednotlivých tkání.</p>
+<div class="xg"><div><p class="xg-t">Co hodnotí</p><ul><li>Celková tělesná voda</li><li>Intracelulární a&nbsp;extracelulární voda</li><li>Tuková hmota (BFM) a&nbsp;procento tělesného tuku (PBF)</li><li>Svalová hmota (SMM)</li><li>Beztuková hmota (FFM)</li><li>Viscerální tuk</li><li>Segmentální analýza: rozložení svalové a&nbsp;tukové hmoty v&nbsp;jednotlivých částech těla (horní a&nbsp;dolní končetiny, trup)</li></ul></div><div><p class="xg-t">K&nbsp;čemu slouží</p><ul><li>Hodnocení nutričního stavu a&nbsp;obezity</li><li>Rozlišení nadměrného množství tuku a&nbsp;nízké svalové hmoty</li><li>Diagnostika rizika sarkopenické obezity</li><li>Sledování efektu redukce hmotnosti a&nbsp;pohybové intervence</li><li>Kontrola změn hydratace</li></ul></div></div><p class="xa">Přístroj určí také tělesný somatotyp a&nbsp;navrhne možnosti úpravy, například redukci tukové tkáně nebo zachování objemu svalové tkáně.</p><dl class="fx"><div><dt>Jak dlouho</dt><dd>Výsledek je k&nbsp;dispozici za pár okamžiků.</dd></div><div><dt>Příprava</dt><dd>Pokud máte kardiostimulátor, řekněte nám to předem.</dd></div><div><dt>Opakování</dt><dd>Měření je vhodné vždy opakovat za stejných podmínek: v&nbsp;podobnou denní dobu a&nbsp;s&nbsp;podobným množstvím jídla a&nbsp;pití před testem.</dd></div><div><dt>Výsledek</dt><dd>Můžete jej konzultovat s&nbsp;nutriční terapeutkou, případně podle zvoleného vyšetření s&nbsp;lékařem.</dd></div></dl>
+</div>
+</article>
+<article class="pv" data-e="1">
+<figure class="pv-f">
+<div class="rc rci"><img src="kalorimetrie.jpg" alt="Pacientka leží v klidu na lehátku přikrytá dekou a dýchá do masky kalorimetru" loading="lazy" style=""></div>
+<figcaption class="cap">Ilustrační fotografie</figcaption>
+</figure>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Klidový metabolismus</span><h3 class="pv-n">Nepřímá kalorimetrie</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp" pathLength="1" d="M0.0 24.0 C2.0 25.3 8.0 29.9 12.0 31.8 C16.0 33.6 20.0 35.0 24.0 35.0 C28.0 35.0 32.0 33.6 36.0 31.8 C40.0 29.9 44.0 26.6 48.0 24.0 C52.0 21.4 56.0 18.1 60.0 16.2 C64.0 14.4 68.0 13.0 72.0 13.0 C76.0 13.0 80.0 14.4 84.0 16.2 C88.0 18.1 92.0 21.4 96.0 24.0 C100.0 26.6 104.0 29.9 108.0 31.8 C112.0 33.6 116.0 35.0 120.0 35.0 C124.0 35.0 128.0 33.6 132.0 31.8 C136.0 29.9 140.0 26.6 144.0 24.0 C148.0 21.4 152.0 18.1 156.0 16.2 C160.0 14.4 164.0 13.0 168.0 13.0 C172.0 13.0 176.0 14.4 180.0 16.2 C184.0 18.1 188.0 21.4 192.0 24.0 C196.0 26.6 200.0 29.9 204.0 31.8 C208.0 33.6 212.0 35.0 216.0 35.0 C220.0 35.0 224.0 33.6 228.0 31.8 C232.0 29.9 238.0 25.3 240.0 24.0"/><path class="tp t2" pathLength="1" d="M0.0 58.7 C2.0 58.9 8.0 60.2 12.0 59.8 C16.0 59.4 20.0 57.9 24.0 56.3 C28.0 54.7 32.0 52.1 36.0 50.3 C40.0 48.5 44.0 46.3 48.0 45.3 C52.0 44.2 56.0 43.8 60.0 44.2 C64.0 44.6 68.0 46.1 72.0 47.7 C76.0 49.3 80.0 51.9 84.0 53.7 C88.0 55.5 92.0 57.7 96.0 58.7 C100.0 59.8 104.0 60.2 108.0 59.8 C112.0 59.4 116.0 57.9 120.0 56.3 C124.0 54.7 128.0 52.1 132.0 50.3 C136.0 48.5 140.0 46.3 144.0 45.3 C148.0 44.2 152.0 43.8 156.0 44.2 C160.0 44.6 164.0 46.1 168.0 47.7 C172.0 49.3 176.0 51.9 180.0 53.7 C184.0 55.5 188.0 57.7 192.0 58.7 C196.0 59.8 200.0 60.2 204.0 59.8 C208.0 59.4 212.0 57.9 216.0 56.3 C220.0 54.7 224.0 52.1 228.0 50.3 C232.0 48.5 238.0 46.1 240.0 45.3" style="--d:2"/></svg></div>
 <p class="pv-t">Změří, kolik energie vaše tělo spálí v&nbsp;klidu a&nbsp;v&nbsp;jakém poměru spaluje tuky a&nbsp;sacharidy. Pohodlně odpočíváte a&nbsp;dýcháte do masky, přístroj průběžně analyzuje vdechovaný a&nbsp;vydechovaný vzduch.</p>
-<dl class="fx"><div><dt>Jak dlouho</dt><dd>Asi 30&nbsp;minut: krátký odpočinek a&nbsp;20 až 25&nbsp;minut měření. <span class="ph">ověřit</span></dd></div><div><dt>Příprava</dt><dd>Přijďte ráno nalačno, 10 až 12&nbsp;hodin bez jídla a&nbsp;slazených nápojů. Pít můžete jen vodu. Den předem a&nbsp;ráno před vyšetřením vynechte kávu a&nbsp;cigarety, den předem také náročný trénink. <span class="ph">ověřit</span></dd></div><div><dt>Výsledek</dt><dd>Spolu s&nbsp;ostatními testy jej s&nbsp;vámi zhodnotí lékař, který vás k&nbsp;nám odeslal, nebo lékař centra.</dd></div></dl>
-<span class="cap">Ilustrační fotografie</span>
-</figcaption>
+<dl class="fx"><div><dt>Průběh</dt><dd>Měření probíhá vleže, v&nbsp;klidném prostředí. Dýcháte do masky, která obepíná nos i&nbsp;ústa. Během testu nemluvíte a&nbsp;nehýbete se, pro pohodlí vás přikryjeme dekou.</dd></div><div><dt>Jak dlouho</dt><dd>Celkem 40 až 45&nbsp;minut: příprava na místě asi 15&nbsp;minut, vlastní měření 20 až 25&nbsp;minut.</dd></div><div><dt>Příprava</dt><dd>Přijďte ráno nalačno, 10 až 12&nbsp;hodin bez jídla a&nbsp;slazených nápojů. Pít můžete jen vodu. Den předem a&nbsp;ráno před vyšetřením vynechte kávu a&nbsp;cigarety, den předem také náročný trénink.</dd></div><div><dt>Výsledek</dt><dd>Spolu s&nbsp;ostatními testy jej s&nbsp;vámi probere odesílající lékař. Pokud jste se objednali sami, pak jeden z&nbsp;lékařů centra.</dd></div></dl>
+</div>
+</article>
+<article class="pv" data-e="2">
+<figure class="pv-f">
+<div class="rc rci"><img src="dxa.jpg" alt="Pacientka leží na stole celotělového přístroje DEXA" loading="lazy" style=""></div>
+<figcaption class="cap">Ilustrační fotografie</figcaption>
 </figure>
-<figure class="pv" data-e="2">
-<div class="rc"><img src="dxa.jpg" alt="Pacientka leží na stole celotělového přístroje DEXA" loading="lazy" style=""></div>
-<figcaption class="pv-b">
-<div class="pv-h"><span class="pv-k">Kosti, svaly, tuk</span><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><line class="tv" x1="12" x2="12" y1="24.5" y2="47.5" style="--d:1"/><line class="tv" x1="18" x2="18" y1="22.1" y2="49.9" style="--d:2"/><line class="tv" x1="24" x2="24" y1="22.6" y2="49.4" style="--d:3"/><line class="tv" x1="30" x2="30" y1="26.2" y2="45.8" style="--d:4"/><line class="tv" x1="36" x2="36" y1="31.5" y2="40.5" style="--d:5"/><line class="tv" x1="42" x2="42" y1="16.0" y2="56.0" style="--d:6"/><line class="tv" x1="48" x2="48" y1="16.6" y2="55.4" style="--d:7"/><line class="tv" x1="54" x2="54" y1="17.1" y2="54.9" style="--d:8"/><line class="tv" x1="60" x2="60" y1="17.7" y2="54.3" style="--d:9"/><line class="tv" x1="66" x2="66" y1="18.2" y2="53.8" style="--d:10"/><line class="tv" x1="72" x2="72" y1="18.8" y2="53.2" style="--d:11"/><line class="tv" x1="78" x2="78" y1="19.3" y2="52.7" style="--d:12"/><line class="tv" x1="84" x2="84" y1="19.9" y2="52.1" style="--d:13"/><line class="tv" x1="90" x2="90" y1="20.4" y2="51.6" style="--d:14"/><line class="tv" x1="96" x2="96" y1="21.0" y2="51.0" style="--d:15"/><line class="tv" x1="102" x2="102" y1="20.2" y2="51.8" style="--d:16"/><line class="tv" x1="108" x2="108" y1="19.4" y2="52.6" style="--d:17"/><line class="tv" x1="114" x2="114" y1="18.5" y2="53.5" style="--d:18"/><line class="tv" x1="120" x2="120" y1="19.2" y2="52.8" style="--d:19"/><line class="tv" x1="126" x2="126" y1="19.8" y2="52.2" style="--d:20"/><line class="tv" x1="132" x2="132" y1="20.4" y2="51.6" style="--d:21"/><line class="tv" x1="138" x2="138" y1="21.0" y2="51.0" style="--d:22"/><line class="tv" x1="144" x2="144" y1="21.6" y2="50.4" style="--d:23"/><line class="tv" x1="150" x2="150" y1="22.3" y2="49.7" style="--d:24"/><line class="tv" x1="156" x2="156" y1="22.9" y2="49.1" style="--d:25"/><line class="tv" x1="162" x2="162" y1="23.5" y2="48.5" style="--d:26"/><line class="tv" x1="168" x2="168" y1="24.1" y2="47.9" style="--d:27"/><line class="tv" x1="174" x2="174" y1="24.7" y2="47.3" style="--d:28"/><line class="tv" x1="180" x2="180" y1="25.3" y2="46.7" style="--d:29"/><line class="tv" x1="186" x2="186" y1="25.9" y2="46.1" style="--d:30"/><line class="tv" x1="192" x2="192" y1="26.5" y2="45.5" style="--d:31"/><line class="tv" x1="198" x2="198" y1="27.1" y2="44.9" style="--d:32"/><line class="tv" x1="204" x2="204" y1="27.8" y2="44.2" style="--d:33"/><line class="tv" x1="210" x2="210" y1="28.4" y2="43.6" style="--d:34"/><line class="tv" x1="216" x2="216" y1="29.0" y2="43.0" style="--d:35"/><line class="tv" x1="222" x2="222" y1="29.6" y2="42.4" style="--d:36"/><line class="tv" x1="228" x2="228" y1="28.0" y2="44.0" style="--d:37"/><line class="tv" x1="234" x2="234" y1="28.0" y2="44.0" style="--d:38"/><line class="tv t2" x1="150" x2="150" y1="3" y2="69" style="--d:24"/></svg></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Kosti, svaly, tuk</span><h3 class="pv-n">Celotělová DEXA</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><line class="tv" x1="12" x2="12" y1="24.5" y2="47.5" style="--d:1"/><line class="tv" x1="18" x2="18" y1="22.1" y2="49.9" style="--d:2"/><line class="tv" x1="24" x2="24" y1="22.6" y2="49.4" style="--d:3"/><line class="tv" x1="30" x2="30" y1="26.2" y2="45.8" style="--d:4"/><line class="tv" x1="36" x2="36" y1="31.5" y2="40.5" style="--d:5"/><line class="tv" x1="42" x2="42" y1="16.0" y2="56.0" style="--d:6"/><line class="tv" x1="48" x2="48" y1="16.6" y2="55.4" style="--d:7"/><line class="tv" x1="54" x2="54" y1="17.1" y2="54.9" style="--d:8"/><line class="tv" x1="60" x2="60" y1="17.7" y2="54.3" style="--d:9"/><line class="tv" x1="66" x2="66" y1="18.2" y2="53.8" style="--d:10"/><line class="tv" x1="72" x2="72" y1="18.8" y2="53.2" style="--d:11"/><line class="tv" x1="78" x2="78" y1="19.3" y2="52.7" style="--d:12"/><line class="tv" x1="84" x2="84" y1="19.9" y2="52.1" style="--d:13"/><line class="tv" x1="90" x2="90" y1="20.4" y2="51.6" style="--d:14"/><line class="tv" x1="96" x2="96" y1="21.0" y2="51.0" style="--d:15"/><line class="tv" x1="102" x2="102" y1="20.2" y2="51.8" style="--d:16"/><line class="tv" x1="108" x2="108" y1="19.4" y2="52.6" style="--d:17"/><line class="tv" x1="114" x2="114" y1="18.5" y2="53.5" style="--d:18"/><line class="tv" x1="120" x2="120" y1="19.2" y2="52.8" style="--d:19"/><line class="tv" x1="126" x2="126" y1="19.8" y2="52.2" style="--d:20"/><line class="tv" x1="132" x2="132" y1="20.4" y2="51.6" style="--d:21"/><line class="tv" x1="138" x2="138" y1="21.0" y2="51.0" style="--d:22"/><line class="tv" x1="144" x2="144" y1="21.6" y2="50.4" style="--d:23"/><line class="tv" x1="150" x2="150" y1="22.3" y2="49.7" style="--d:24"/><line class="tv" x1="156" x2="156" y1="22.9" y2="49.1" style="--d:25"/><line class="tv" x1="162" x2="162" y1="23.5" y2="48.5" style="--d:26"/><line class="tv" x1="168" x2="168" y1="24.1" y2="47.9" style="--d:27"/><line class="tv" x1="174" x2="174" y1="24.7" y2="47.3" style="--d:28"/><line class="tv" x1="180" x2="180" y1="25.3" y2="46.7" style="--d:29"/><line class="tv" x1="186" x2="186" y1="25.9" y2="46.1" style="--d:30"/><line class="tv" x1="192" x2="192" y1="26.5" y2="45.5" style="--d:31"/><line class="tv" x1="198" x2="198" y1="27.1" y2="44.9" style="--d:32"/><line class="tv" x1="204" x2="204" y1="27.8" y2="44.2" style="--d:33"/><line class="tv" x1="210" x2="210" y1="28.4" y2="43.6" style="--d:34"/><line class="tv" x1="216" x2="216" y1="29.0" y2="43.0" style="--d:35"/><line class="tv" x1="222" x2="222" y1="29.6" y2="42.4" style="--d:36"/><line class="tv" x1="228" x2="228" y1="28.0" y2="44.0" style="--d:37"/><line class="tv" x1="234" x2="234" y1="28.0" y2="44.0" style="--d:38"/><line class="tv t2" x1="150" x2="150" y1="3" y2="69" style="--d:24"/></svg></div>
 <p class="pv-t">Rentgenové vyšetření s&nbsp;velmi nízkou dávkou záření. Rozliší kosti, svaly a&nbsp;tuk v&nbsp;každé části těla, i&nbsp;tuk uložený kolem orgánů. Během snímání ležíte v&nbsp;klidu na zádech.</p>
-<dl class="fx"><div><dt>Kde</dt><dd>Denzitometrie, radiodiagnostické oddělení, budova E, 3.&nbsp;NP. <span class="ph">ověřit</span></dd></div><div><dt>Jak dlouho</dt><dd>Samotné snímání trvá několik minut, celá návštěva asi 15&nbsp;minut. <span class="ph">ověřit</span></dd></div><div><dt>Příprava</dt><dd>Zvláštní příprava není nutná. <span class="ph">ověřit</span> Vezměte si pohodlné oblečení bez kovových částí. Těhotenství nebo nedávné vyšetření s&nbsp;kontrastní látkou nám oznamte předem.</dd></div><div><dt>Výsledek</dt><dd>Podle zvoleného vyšetření vám výsledek vydá sestra, nebo jej s&nbsp;vámi probere nutriční terapeutka či lékař.</dd></div></dl>
-<span class="cap">Ilustrační fotografie</span>
-</figcaption>
+<dl class="fx"><div><dt>Kde</dt><dd>Denzitometrie, radiodiagnostické oddělení, budova E, 3.&nbsp;NP.</dd></div><div><dt>Jak dlouho</dt><dd>Samotné snímání trvá několik minut, celá návštěva asi 15&nbsp;minut. <span class="ph">ověřit</span></dd></div><div><dt>Příprava</dt><dd>Zvláštní příprava není nutná. Vezměte si pohodlné oblečení bez kovových částí. Těhotenství nebo nedávné vyšetření s&nbsp;kontrastní látkou nám oznamte předem.</dd></div><div><dt>Výsledek</dt><dd>Podle zvoleného vyšetření vám výsledek vydá sestra, nebo jej s&nbsp;vámi probere nutriční terapeutka či lékař.</dd></div></dl>
+</div>
+</article>
+<article class="pv" data-e="3">
+<figure class="pv-f">
+<div class="rc rci"><img src="handgrip.jpg" alt="Ruka pacienta svírá digitální měřič síly stisku" loading="lazy" style=""></div>
+<figcaption class="cap">Ilustrační fotografie</figcaption>
 </figure>
-<figure class="pv" data-e="3">
-<div class="rc"><img src="handgrip.jpg" alt="Ruka pacienta svírá digitální měřič síly stisku" loading="lazy" style=""></div>
-<figcaption class="pv-b">
-<div class="pv-h"><span class="pv-k">Svalová síla</span><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp" pathLength="1" d="M0.0 64.0 C3.3 63.7 13.3 67.0 20.0 62.0 C26.7 57.0 34.0 42.2 40.0 34.0 C46.0 25.8 50.7 17.2 56.0 13.0 C61.3 8.8 66.0 9.0 72.0 9.0 C78.0 9.0 85.3 12.8 92.0 13.0 C98.7 13.2 105.3 9.8 112.0 10.0 C118.7 10.2 125.3 13.7 132.0 14.0 C138.7 14.3 145.7 10.7 152.0 12.0 C158.3 13.3 163.7 15.7 170.0 22.0 C176.3 28.3 183.0 43.3 190.0 50.0 C197.0 56.7 203.7 59.7 212.0 62.0 C220.3 64.3 235.3 63.7 240.0 64.0"/><circle class="td" cx="72" cy="9" r="4.5"/></svg></div>
-<p class="pv-t">Test síly stisku ruky měřičem Kern MAP. Krátké měření, které vypovídá o&nbsp;svalové síle celého těla.</p>
-
-<span class="cap">Ilustrační fotografie</span>
-</figcaption>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Svalová síla</span><h3 class="pv-n">Handgrip</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp" pathLength="1" d="M0.0 64.0 C3.3 63.7 13.3 67.0 20.0 62.0 C26.7 57.0 34.0 42.2 40.0 34.0 C46.0 25.8 50.7 17.2 56.0 13.0 C61.3 8.8 66.0 9.0 72.0 9.0 C78.0 9.0 85.3 12.8 92.0 13.0 C98.7 13.2 105.3 9.8 112.0 10.0 C118.7 10.2 125.3 13.7 132.0 14.0 C138.7 14.3 145.7 10.7 152.0 12.0 C158.3 13.3 163.7 15.7 170.0 22.0 C176.3 28.3 183.0 43.3 190.0 50.0 C197.0 56.7 203.7 59.7 212.0 62.0 C220.3 64.3 235.3 63.7 240.0 64.0"/><circle class="td" cx="72" cy="9" r="4.5"/></svg></div>
+<p class="pv-t">Rychlé neinvazivní vyšetření síly stisku ruky pomocí ručního dynamometru (u&nbsp;nás Kern MAP). Jde o&nbsp;nepřímý ukazatel svalové síly, funkčního stavu kosterního svalstva a&nbsp;nutričního stavu pacienta.</p>
+<div class="xg"><div><p class="xg-t">Co pomáhá hodnotit</p><ul><li>Svalovou slabost a&nbsp;riziko sarkopenie</li><li>Malnutrici a&nbsp;nutriční stav</li><li>Funkční zdatnost a&nbsp;fyzickou výkonnost</li><li>Efekt nutriční a&nbsp;pohybové intervence</li></ul></div><div><p class="xg-t">Jak probíhá</p><ul><li>Vsedě, loket v&nbsp;úhlu 90°</li><li>Maximální stisk dynamometru po dobu 3 až 5&nbsp;sekund</li><li>Tři pokusy, počítá se maximum</li></ul></div></div><dl class="fx"><div><dt>Hodnocení</dt><dd>Snížená svalová síla: u&nbsp;mužů pod 27&nbsp;kg, u&nbsp;žen pod 16&nbsp;kg.</dd></div></dl>
+</div>
+</article>
+<article class="pv" data-e="4">
+<figure class="pv-f">
+<div class="rc rci"><img src="ergometr.jpg" alt="Pacient s dýchací maskou šlape na bicyklovém ergometru, sestra sleduje EKG na monitoru" loading="lazy" style=""></div>
+<figcaption class="cap">Ilustrační fotografie</figcaption>
 </figure>
-<figure class="pv" data-e="4">
-<div class="rc"><img src="behatko-siroke.jpg" alt="Ovládací panel běhátka Rodby ve vyšetřovně" loading="lazy" style=""></div>
-<figcaption class="pv-b">
-<div class="pv-h"><span class="pv-k">Zdatnost srdce a&nbsp;plic</span><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp tn" pathLength="1" d="M0 64H30V56H60V48H90V40H120V32H150V24H180V16H240"/><path class="tp t2" pathLength="1" d="M0.0 62.0 C6.7 61.5 26.7 60.7 40.0 59.0 C53.3 57.3 66.7 54.8 80.0 52.0 C93.3 49.2 106.7 45.7 120.0 42.0 C133.3 38.3 146.7 33.8 160.0 30.0 C173.3 26.2 186.7 22.0 200.0 19.0 C213.3 16.0 233.3 13.2 240.0 12.0" style="--d:2"/></svg></div>
-<p class="pv-t">Zátěžový test na běhátku Rodby nebo na kole s&nbsp;dýchací maskou. Ukáže, jak srdce a&nbsp;plíce zvládají zátěž.</p>
-<p class="exm"><a href="#tv-spiro">Podrobně v&nbsp;části Tělovýchovné lékařství</a></p>
-<span class="cap">Fotografie z&nbsp;naší vyšetřovny</span>
-</figcaption>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Zdatnost srdce a&nbsp;plic</span><h3 class="pv-n">Spiroergometrie</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp tn" pathLength="1" d="M0 64H30V56H60V48H90V40H120V32H150V24H180V16H240"/><path class="tp t2" pathLength="1" d="M0.0 62.0 C6.7 61.5 26.7 60.7 40.0 59.0 C53.3 57.3 66.7 54.8 80.0 52.0 C93.3 49.2 106.7 45.7 120.0 42.0 C133.3 38.3 146.7 33.8 160.0 30.0 C173.3 26.2 186.7 22.0 200.0 19.0 C213.3 16.0 233.3 13.2 240.0 12.0" style="--d:2"/></svg></div>
+<p class="pv-t">Zátěžový test na bicyklovém ergometru s&nbsp;maskou nebo náustkem, kterým posuzujeme reakci kardiorespiračního systému na zátěž. Hodnotíme reakci tepové frekvence a&nbsp;krevního tlaku, subjektivní obtíže, změny na EKG a&nbsp;případný výskyt arytmií. Stanovíme celkovou výkonnost (VO<sub>2</sub>max) a&nbsp;doporučíme tréninkové tepové frekvence.</p>
+<dl class="fx"><div><dt>Jak dlouho</dt><dd>S&nbsp;přípravou 35 až 45&nbsp;minut, vlastní zátěž trvá do 12&nbsp;minut.</dd></div></dl><p class="exm"><a href="#tv-spiro">Podrobně v&nbsp;části Tělovýchovné lékařství</a></p>
+</div>
+</article>
+<article class="pv" data-e="5">
+<figure class="pv-f">
+<div class="rc rci"><img src="laborator.jpg" alt="Ruce sestry v rukavicích vkládají zkumavku s krví do stojánku" loading="lazy" style=""></div>
+<figcaption class="cap">Ilustrační fotografie</figcaption>
 </figure>
-<figure class="pv" data-e="5">
-<div class="rc"><img src="laborator.jpg" alt="Ruce sestry v rukavicích vkládají zkumavku s krví do stojánku" loading="lazy" style=""></div>
-<figcaption class="pv-b">
-<div class="pv-h"><span class="pv-k">Krevní testy</span><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><rect class="tf" x="18" y="28" width="14" height="36" rx="7" style="--d:0"/><rect class="to" x="14" y="4" width="22" height="64" rx="11"/><rect class="tf t2" x="64" y="16" width="14" height="48" rx="7" style="--d:1"/><rect class="to" x="60" y="4" width="22" height="64" rx="11"/><rect class="tf" x="110" y="36" width="14" height="28" rx="7" style="--d:2"/><rect class="to" x="106" y="4" width="22" height="64" rx="11"/><rect class="tf" x="156" y="22" width="14" height="42" rx="7" style="--d:3"/><rect class="to" x="152" y="4" width="22" height="64" rx="11"/><rect class="tf" x="202" y="42" width="14" height="22" rx="7" style="--d:4"/><rect class="to" x="198" y="4" width="22" height="64" rx="11"/></svg></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Krevní testy</span><h3 class="pv-n">Laboratorní odběry</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><rect class="tf" x="18" y="28" width="14" height="36" rx="7" style="--d:0"/><rect class="to" x="14" y="4" width="22" height="64" rx="11"/><rect class="tf t2" x="64" y="16" width="14" height="48" rx="7" style="--d:1"/><rect class="to" x="60" y="4" width="22" height="64" rx="11"/><rect class="tf" x="110" y="36" width="14" height="28" rx="7" style="--d:2"/><rect class="to" x="106" y="4" width="22" height="64" rx="11"/><rect class="tf" x="156" y="22" width="14" height="42" rx="7" style="--d:3"/><rect class="to" x="152" y="4" width="22" height="64" rx="11"/><rect class="tf" x="202" y="42" width="14" height="22" rx="7" style="--d:4"/><rect class="to" x="198" y="4" width="22" height="64" rx="11"/></svg></div>
 <p class="pv-t">Krevní testy metabolického zdraví podle doporučení lékaře.</p>
 
-<span class="cap">Ilustrační fotografie</span>
-</figcaption>
-</figure>
 </div>
+</article>
 </div>
-<div class="ext" aria-hidden="true"></div>
 </div>
 </section>
 
@@ -725,7 +739,7 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 <div>
 <div class="stc-n">Krok 3 ze 4</div>
 <h3>Vyhodnocení</h3>
-<p>Samostatně objednaná vyšetření (InBody, DEXA) s&nbsp;vámi zhodnotí nutriční terapeutka. Pokud vám stačí výsledek bez podrobnější konzultace, sestra vám jej vytiskne a&nbsp;vydá. Komplexní vyšetření s&nbsp;vámi zhodnotí lékař, který vás k&nbsp;nám odeslal, nebo jeden z&nbsp;lékařů centra.</p>
+<p>Samostatně objednaná vyšetření (InBody, DEXA) s&nbsp;vámi zhodnotí nutriční terapeutka. Pokud vám stačí výsledek bez podrobnější konzultace, sestra vám jej vytiskne a&nbsp;vydá. Při požadavku na komplexní vyšetření (včetně kalorimetrie, DEXA, analýzy jídelníčku a&nbsp;laboratoře) s&nbsp;vámi výsledky testů probere odesílající lékař. Pokud jste se objednali sami, pak jeden z&nbsp;lékařů centra.</p>
 </div>
 <div class="rc"><div class="par" style="height:100%"><img src="plan.jpg" alt="Lékařka prochází s pacientkou výsledky na tabletu" width="1600" height="893" loading="lazy"></div></div>
 </li>
@@ -743,7 +757,7 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 </ol>
 <div class="care">
 <p class="care-h r">Spolupracujeme s&nbsp;dalšími odbornostmi v&nbsp;rámci nemocnice.</p>
-<div class="r" style="--i:1"><h3>Fyzioterapeut</h3><p>Součástí programu může být pravidelné cvičení nebo rehabilitace s&nbsp;fyzioterapeutem.</p></div>
+<div class="r" style="--i:1"><h3>Fyzioterapeut</h3><p>Součástí programu je zpravidla pravidelné cvičení pod dohledem fyzioterapeuta. Doporučenou úroveň intenzity zátěže stanoví lékař na základě zátěžového testu. Program cvičení trvá většinou 3&nbsp;měsíce. <span class="ph">ověřit</span></p></div>
 <div class="r" style="--i:2"><h3>Psycholog</h3><p>Součástí programu může být pohovor s&nbsp;psychologem z&nbsp;Beskydského centra duševního zdraví.</p></div>
 </div>
 </section>
@@ -783,7 +797,7 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">Vstup</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="dia">Vstupní diagnostika</span><span class="vis">Lékař + InBody</span></span></div><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">3.&nbsp;měsíc</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="vis">Lékař + InBody</span></span></div><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">6.&nbsp;měsíc</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="vis">Lékař + InBody</span></span></div><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">12.&nbsp;měsíc</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="dia">DEXA + kalorimetrie</span><span class="vis">Lékař + InBody</span></span></div></div>
 </div>
 </div>
-<p class="note">Vstupní diagnostika zahrnuje nepřímou kalorimetrii, DEXA, hand grip, laboratoř a&nbsp;spiroergometrii a&nbsp;hradí ji zdravotní pojišťovna. Pacient hradí hodnocení lékařem a&nbsp;InBody. DEXA hradí pojišťovna jednou ročně, kontrolní vyšetření dříve než za rok hradí pacient.</p>
+<p class="note">Vstupní diagnostika zahrnuje nepřímou kalorimetrii, DEXA, handgrip, laboratoř a&nbsp;spiroergometrii a&nbsp;hradí ji zdravotní pojišťovna. Pacient hradí hodnocení lékařem a&nbsp;InBody. DEXA hradí pojišťovna jednou ročně, kontrolní vyšetření dříve než za rok hradí pacient.</p>
 <h3 class="h3" style="margin-top:clamp(56px,7vw,96px);font-size:clamp(28px,3.4vw,48px);font-weight:700">Samostatná vyšetření</h3>
 <div class="prc">
 <div class="r">
@@ -805,7 +819,7 @@ sub{font-size:.66em;line-height:0;letter-spacing:0}
 <div class="row r"><div>Vedoucí lékaři</div><div class="ppl"><div><b>MUDr. Ing. Kamil Zeman, Ph.D.</b><small><a href="tel:+420558415306">558&nbsp;415&nbsp;306</a>, <a href="mailto:zeman@nemfm.cz">zeman@nemfm.cz</a></small></div><div><b>MUDr. Aneta Mališová</b><small><a href="mailto:liberdovaa@nemfm.cz">liberdovaa@nemfm.cz</a></small></div></div></div>
 <div class="row r"><div>Lékaři</div><div class="ppl"><div><b>MUDr. Martin Baršovský</b></div><div><b>MUDr. Renáta Hluchníková</b></div><div><b>MUDr. Ludmila Pohludková</b></div><div><b>MUDr. Drahoslav Hreňo</b></div></div></div>
 <div class="row r"><div>Sestry</div><div class="ppl"><div><b>Iveta Zikešová</b><small><a href="tel:+420558415364">558&nbsp;415&nbsp;364</a>, <a href="mailto:zikesova@nemfm.cz">zikesova@nemfm.cz</a></small></div><div><b>Lenka Kaňová <span class="ph">ověřit jméno</span></b></div></div></div>
-<div class="row r"><div>Nutriční terapeutka</div><div class="ppl"><div><b>Mgr. Dlouhá <span class="ph">doplnit křestní jméno</span></b></div></div></div>
+<div class="row r"><div>Nutriční terapeutka</div><div class="ppl"><div><b>Mgr. Renata Dlouhá</b><small>Středa a&nbsp;pátek 8:00 až 12:00 <span class="ph">ověřit</span></small></div></div></div>
 <div class="row r"><div>Rehabilitace</div><div class="ppl"><div><b>Budova A, suterén (2.&nbsp;PP) <span class="ph">ověřit místo i&nbsp;telefon</span></b><small><a href="tel:+420558415545">558&nbsp;415&nbsp;545</a>, <a href="mailto:rehabilitace@nemfm.cz">rehabilitace@nemfm.cz</a><br>Pondělí až pátek 6:30 až 14:30</small></div></div></div>
 <div class="row r"><div>Psycholog</div><div class="ppl"><div><b>Beskydské centrum duševního zdraví</b></div></div></div>
 </div>
@@ -1091,16 +1105,8 @@ function fit(){
     $$('.stc',s).forEach(function(c,i){if(c.offsetHeight>vh-(nh+24+i*18)-12)bad=true;});
     s.classList.toggle('flat',bad);
   });
-  $$('.exs').forEach(function(x){
-    var g=x.querySelector('.exg');if(!g||!g.offsetHeight)return;
-    var free=vh-nh-g.offsetHeight;
-    x.classList.toggle('flat',free<20);
-    x.style.setProperty('--pin',Math.round(nh+Math.max(10,free/2))+'px');
-  });
-  $$('.pvw').forEach(function(p){
-    var t=parseFloat(getComputedStyle(p).top);if(isNaN(t))t=nh+36;
-    p.classList.toggle('flat',p.offsetHeight>vh-t-8);
-  });
+  /* the index stays in view while it fits; the last block is at least as tall, so the index is never pushed off early */
+  $$('.exl').forEach(function(l){l.classList.toggle('flat',l.offsetHeight>vh-nh-44);H.style.setProperty('--exl',l.offsetHeight+'px');});
   $$('.kon').forEach(function(k){
     var inn=k.querySelector('.kon-in'),pad=inn?parseFloat(getComputedStyle(inn).paddingTop)||0:0;
     k.classList.toggle('flat',k.offsetHeight-pad>vh-80);
@@ -1211,41 +1217,27 @@ if(cg){
   }
 }
 
-/* exams index */
-function setEx(i){$$('[data-e]').forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-e')===i);});
+/* exams index: on narrow windows an accordion; on wide ones a table of contents that follows the reading position */
+function setEx(i){$$('.ex[data-e]').forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-e')===i);});
   $$('[data-p]').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-p')===i?'true':'false');});}
-$$('[data-p]').forEach(function(b){
-  b.addEventListener('click',function(){setEx(+b.getAttribute('data-p'));});
-});
-/* the pointer picks an exam only when it really moves, not when the page scrolls under it */
-if(canHover){
-  var lx=-1,ly=-1;
-  D.addEventListener('pointermove',function(e){
-    var moved=e.clientX!==lx||e.clientY!==ly;lx=e.clientX;ly=e.clientY;
-    if(!moved||e.pointerType==='touch')return;
-    var b=e.target&&e.target.closest?e.target.closest('[data-p]'):null;
-    if(b&&b.getAttribute('aria-pressed')!=='true')setEx(+b.getAttribute('data-p'));
-  },{passive:true});
-}
-
-/* while the index is pinned, scrolling walks through the exams; the pointer can still pick one */
 (function(){
-  var exs=D.querySelector('.exs'),grid=exs&&exs.querySelector('.exg'),room=exs&&exs.querySelector('.ext');
-  if(!grid||!room||reduce||!('IntersectionObserver' in window))return;
-  exs.classList.add('pin');
-  var n=$$('.ex',exs).length,cur=-1,raf=0;
-  function tick(){
-    raf=requestAnimationFrame(tick);
-    var len=room.offsetHeight;
-    if(!len)return;
-    var d=(parseFloat(getComputedStyle(grid).top)||0)-exs.getBoundingClientRect().top;
-    var i=Math.max(0,Math.min(n-1,Math.floor(d/(len/n))));
-    if(i!==cur){cur=i;setEx(i);}
-  }
-  new IntersectionObserver(function(es){
-    cancelAnimationFrame(raf);
-    if(es[0].isIntersecting)raf=requestAnimationFrame(tick);
-  }).observe(exs);
+  var arts=$$('.pvw .pv');
+  function wide(){return arts.length&&arts[0].offsetParent!==null;}
+  $$('[data-p]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-p');
+      if(wide()&&arts[i]){arts[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return;}
+      setEx(i);
+      /* the block that just closed above may have pushed the tapped row out of view */
+      var ex=b.parentNode,t=ex.getBoundingClientRect().top,nh=nav?nav.offsetHeight:68;
+      if(t<nh+4||t>window.innerHeight*.6)window.scrollTo({top:Math.max(0,window.pageYOffset+t-nh-8),behavior:'instant'});
+    });
+  });
+  if(!arts.length||!('IntersectionObserver' in window))return;
+  var spyEx=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)setEx(+e.target.getAttribute('data-e'));});
+  },{rootMargin:'-34% 0px -64% 0px'});
+  arts.forEach(function(x){spyEx.observe(x);});
 })();
 
 /* primary buttons lean toward the pointer */
