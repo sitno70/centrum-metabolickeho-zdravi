@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="cs" data-world="cmz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tělovýchovné lékařství a Centrum metabolického zdraví</title>
+<meta name="claude:search" content="Nový návrh webu dvou pracovišť Moravskoslezské nemocnice Frýdek-Místek: tělovýchovného lékařství a Centra metabolického zdraví. Filmový úvod přes celou obrazovku, průhledná figura, která se při posouvání otočí a ukáže kosti, svaly, tuk a energii, posuvník měnící složení těla při stejné váze, vyšetření s videem, průběh návštěvy, ceník, tým a kontakty.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(bricolage-grotesque-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(bricolage-grotesque-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(geist-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  /* Layout: editorial grid with giant grotesk type; red "trace" lines borrowed from the hospital logo run through the page */
+  --paper:#FFFFFF; --paper2:#EAEFF8; --ink:#0B1A33; --ink2:#24324D; --muted:#4A5670; --line:#D3DAE6;
+  --blue:#1B458F; --red:#EE2426; --white:#FFFFFF; --fat:#A9C1EC; --nh:76px;
+  --fd:'Bricolage Grotesque','Arial Narrow',system-ui,sans-serif;
+  --fb:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fm:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--blue)}a:hover{color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,figure{margin:0}
+.w{max-width:1320px;margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
+.d{font-family:var(--fd);letter-spacing:-.035em}
+.m{font-family:var(--fm);font-variant-numeric:tabular-nums}
+html[data-world="cmz"] [data-w="tv"],html[data-world="tv"] [data-w="cmz"]{display:none!important}
+.ph{display:inline-block;padding:1px 8px;border:1px dashed #C4181B;border-radius:6px;color:#A31416;font-size:.82em;font-weight:500;white-space:nowrap}
+.phd{display:inline-block;padding:1px 8px;border:1px dashed #fff;border-radius:6px;color:#fff;font-size:.82em}
+.ph.w{white-space:normal}
+
+/* progress + draft strip */
+.prog{position:fixed;left:0;top:0;z-index:70;width:100%;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@supports (animation-timeline:scroll()){.prog{animation:growX linear both;animation-timeline:scroll(root)}}
+.draft{background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:9px 20px;text-align:center}
+
+/* one white bar: logo, the two departments, sections, booking */
+.nav{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;gap:clamp(14px,1.8vw,30px);min-height:76px;padding-inline:clamp(16px,2.4vw,40px)}
+.logo{flex:none;display:block}.logo img{width:198px;height:auto;aspect-ratio:4.5/1}
+.sw{position:relative;flex:none;display:flex;align-items:stretch;padding:4px;border-radius:999px;background:var(--paper2)}
+.sw a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 18px;border-radius:999px;text-align:center;font-weight:600;font-size:15px;line-height:1.2;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .3s}
+.sw a:hover{color:var(--ink)}
+.sw-th{position:absolute;top:4px;bottom:4px;left:0;width:var(--tw,0px);border-radius:999px;background:var(--blue);transform:translateX(var(--tx,0px));transition:transform .6s var(--ease),width .6s var(--ease)}
+.sw:not(.rdy) .sw-th{display:none}
+html[data-world="tv"] .sw:not(.rdy) a[data-go="tv"],html[data-world="cmz"] .sw:not(.rdy) a[data-go="cmz"]{background:var(--blue)}
+html[data-world="tv"] .sw a[data-go="tv"],html[data-world="cmz"] .sw a[data-go="cmz"]{color:#fff}
+.anc{display:flex;gap:clamp(14px,1.5vw,26px);margin-left:auto}
+.anc a{display:flex;align-items:center;min-height:44px;border-bottom:2px solid transparent;font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .25s,border-color .25s}
+.anc a:hover{color:var(--ink)}
+.anc a.on{color:var(--ink);border-color:var(--red)}
+.mn{display:none;min-height:44px;margin-left:auto;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600;font-size:15px}
+@media (max-width:1330px){
+  .mn{display:block}
+  .anc{display:none;position:absolute;right:clamp(16px,2.4vw,40px);top:calc(100% + 8px);flex-direction:column;gap:0;min-width:230px;padding:10px 22px;border-radius:18px;background:#fff;box-shadow:0 18px 50px rgba(11,26,51,.25)}
+  .nav.open .anc{display:flex}
+  .anc a{min-height:48px;border:0;font-size:17px;color:var(--ink)}
+}
+@media (max-width:900px){
+  .nav-in{flex-wrap:wrap;gap:8px 12px;min-height:0;padding-block:10px}
+  .logo img{width:168px}
+  .nav .btn-s{display:none}
+  .sw{order:3;flex:1 1 100%}
+  .sw a{flex:1 1 0;padding:4px 10px;white-space:normal;text-wrap:balance;font-size:14px}
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:16px;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color .3s,transform .35s var(--ease)}
+.btn:hover{background:var(--ink);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn .ar{transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn-s{min-height:42px;padding:0 20px;font-size:14px}
+.lnk{padding:10px 0;font-weight:600;font-size:16px;color:var(--ink);text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 6px)/100% 2px no-repeat;transition:background-size .4s var(--ease),color .3s}
+.lnk:hover{color:var(--blue);background-size:0 2px}
+
+/* type */
+.h1{font-family:var(--fd);font-weight:700;font-size:clamp(46px,min(8.7vw,14.6vh),132px);line-height:.96;letter-spacing:-.045em;text-wrap:balance}
+.h2{font-family:var(--fd);font-weight:700;font-size:clamp(36px,5.6vw,84px);line-height:1;letter-spacing:-.042em;text-wrap:balance}
+.h3{font-family:var(--fd);font-weight:600;font-size:clamp(24px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em}
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.ln>span{display:block}
+.lead{max-width:34em;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--ink2)}
+.cap{margin-top:10px;font-size:12px;line-height:1.4;color:var(--muted)}
+.sec{padding-block:clamp(72px,10vw,150px);scroll-margin-top:calc(var(--nh) + 4px)}
+.sec-h{display:flex;flex-direction:column;gap:18px}
+.wv{flex:none;width:44px;height:15px;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round}
+.rc{overflow:hidden;border-radius:18px;background:var(--paper2)}
+.rc img{width:100%;height:100%;object-fit:cover}
+
+/* exams index */
+.fx{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.fx>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}
+.fx>div+div{margin-top:8px}
+.fx dt{color:var(--muted)}
+.fx dd{margin:0;color:var(--ink2)}
+.exm{margin-top:12px;font-size:15px}
+.exm a{font-weight:600}
+.pv-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.pv-h .trc{flex:none;width:150px;margin-bottom:4px}
+.pv-k{display:block;font-size:14px;font-weight:600;color:var(--blue)}
+.pv-n{margin:6px 0 0;font-family:var(--fd);font-weight:600;font-size:clamp(26px,2.5vw,36px);line-height:1.08;letter-spacing:-.035em}
+.pv-t{margin-top:16px;font-size:17px;line-height:1.55;color:var(--ink2)}
+.xg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(20px,3vw,44px);margin-top:22px}
+.exd .xg-t,.xg-t{margin:0;font-size:14px;font-weight:600;color:var(--blue)}
+.xg ul{list-style:none;margin:10px 0 0;padding:0;font-size:15px;line-height:1.45;color:var(--ink2)}
+.xg li{position:relative;padding-left:18px}
+.xg li+li{margin-top:7px}
+.xg li::before{content:"";position:absolute;left:0;top:.68em;width:9px;height:2px;border-radius:1px;background:var(--blue);opacity:.5}
+.exd .xa,.xa{margin-top:18px;font-size:15px;line-height:1.55;color:var(--ink2)}
+@media (max-width:560px){.xg{grid-template-columns:minmax(0,1fr)}}
+.trc{display:block;width:100%;height:auto;overflow:visible}
+.tp{fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.tp.t2{stroke:var(--red)}.tp.tn{stroke-width:1.2;opacity:.55}
+.tb{fill:var(--blue);transform-box:fill-box;transform-origin:0 50%}
+.tb.t2{fill:var(--red)}
+.tv{stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 50%}
+.tv.t2{stroke:var(--red);stroke-width:1.6}
+.tf{fill:var(--blue);transform-box:fill-box;transform-origin:50% 100%}
+.tf.t2{fill:var(--red)}
+.to{fill:none;stroke:var(--blue);stroke-width:1.4}
+.td{fill:var(--red);transform-box:fill-box;transform-origin:50% 50%}
+.on .tp,.pv-b.in .tp{animation:draw 1.5s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.12s)}
+.on .tb,.pv-b.in .tb{animation:growX .9s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.09s)}
+.on .tv,.pv-b.in .tv{animation:growY .5s var(--ease) both;animation-delay:calc(.25s + var(--d,0)*.022s)}
+.on .tf,.pv-b.in .tf{animation:growY 1s var(--ease) both;animation-delay:calc(.3s + var(--d,0)*.1s)}
+.on .td,.pv-b.in .td{animation:pop .5s var(--ease) 1.2s both}
+
+.care{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:28px clamp(28px,4vw,64px);margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1px solid var(--line)}
+.care h3{font-family:var(--fd);font-weight:600;font-size:24px;letter-spacing:-.03em;line-height:1.15}
+.care p{margin-top:8px;color:var(--ink2)}
+.care .care-h{margin:0;color:var(--ink);font-family:var(--fd);font-weight:600;font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+@media(max-width:900px){.care{grid-template-columns:1fr 1fr}.care .care-h{grid-column:1/-1}}
+@media(max-width:560px){.care{grid-template-columns:1fr}}
+
+/* programs timeline */
+.tl{display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);margin-top:clamp(32px,4.5vw,64px);--pad:170px}
+.tl-ax{grid-column:2;position:relative;height:34px}
+.tl-ax span{position:absolute;left:calc(var(--p)*(100% - var(--pad)));top:0;font-family:var(--fm);font-size:13px;color:var(--muted);white-space:nowrap}
+.tl-i{padding:26px 24px 30px 0;border-top:1px solid var(--line)}
+.tl-i .nm{font-family:var(--fd);font-weight:700;font-size:clamp(30px,3vw,44px);line-height:1;letter-spacing:-.04em}
+.tl-i .sb{margin-top:8px;font-size:15px;font-weight:600}
+.tl-i .ds{margin-top:6px;font-size:15px;line-height:1.5;color:var(--muted)}
+.tl-i .pr{margin-top:14px;font-family:var(--fd);font-weight:600;font-size:28px;letter-spacing:-.03em}
+.tl-t{position:relative;min-height:176px;border-top:1px solid var(--line)}
+.tl-g{position:absolute;top:0;bottom:0;left:calc(var(--p)*(100% - var(--pad)) + 10px);width:1px;background:linear-gradient(var(--line) 55%,transparent 0) 0 0/1px 8px}
+.tl-l{position:absolute;left:10px;top:118px;width:calc(var(--len)*(100% - var(--pad)));height:3px;border-radius:2px;background:var(--blue);transform-origin:0 50%}
+.tl-n{position:absolute;left:calc(var(--p)*(100% - var(--pad)));top:109px;width:21px;height:21px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--paper)}
+.tl-n::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.tl-c{position:absolute;left:0;bottom:36px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.vis,.dia{display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap}
+.vis{background:var(--blue);color:#fff}
+.dia{padding:5px 11px;border:1px solid var(--blue);color:var(--blue);background:var(--paper)}
+.tl.in .tl-l{animation:growX 1.5s var(--ease) .2s both}
+.tl.in .tl-n{animation:pop .7s var(--ease) both;animation-delay:calc(.2s + var(--p)*1.1s)}
+.tl.in .tl-c{animation:rise .7s var(--ease) both;animation-delay:calc(.35s + var(--p)*1.1s)}
+.pm{display:none;margin-top:28px;border-bottom:1px solid var(--line)}
+.pmi{padding:22px 0;border-top:1px solid var(--line)}
+.note{max-width:54em;margin-top:28px;font-size:15px;line-height:1.65;color:var(--muted)}
+.prc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:36px clamp(32px,6vw,96px);margin-top:clamp(24px,3vw,40px)}
+.prr{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.prr .p{font-family:var(--fd);font-weight:600;font-size:26px;letter-spacing:-.03em;white-space:nowrap}
+
+/* team, preparation, downloads */
+.rows{margin-top:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.row>div:first-child{padding-top:3px;font-size:15px;color:var(--muted)}
+.ppl{display:flex;flex-wrap:wrap;gap:18px 48px}
+.ppl b{display:block;font-size:19px;font-weight:600;line-height:1.4}
+.ppl small{display:block;margin-top:2px;font-size:15px;line-height:1.6;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:44px clamp(32px,5vw,80px);margin-top:clamp(32px,4.5vw,64px)}
+.cols .h3{margin-bottom:14px}
+.prep{list-style:none;margin:0;padding:0}
+.prep li,.dlr{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--line);line-height:1.5}
+.dlr a{font-weight:600;white-space:nowrap}
+
+/* contact curtain */
+/* links to the contact block aim at this marker at the end of the page content: the block itself is pinned under the page, so it has no place of its own to scroll to */
+.end-s{height:1px;scroll-margin-top:24px}
+.kon{position:relative;isolation:isolate;overflow:hidden;background:var(--blue);color:#fff}
+.kon a{color:#fff}.kon a:hover{color:#D5E0F3}
+.kon .field{left:0;top:0;width:100%;height:100%}
+.kon-in{padding-block:clamp(64px,min(9vw,14vh),120px) 32px}
+.kon-l{font-size:15px;color:#D5E0F3}
+.kon-tel{display:inline-flex;overflow:hidden;margin-top:6px;padding-bottom:.06em;font-family:var(--fd);font-weight:700;font-size:clamp(46px,min(15.2vw,27vh),222px);line-height:1;letter-spacing:-.045em;text-decoration:none;white-space:nowrap}
+.kon-tel span{display:inline-block}
+.kon-tel .sp{width:.24em}
+.kon-tel.in span{animation:digit 1s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+.kon-x{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 30px;margin-top:16px;font-size:clamp(18px,2vw,24px)}
+.kon-x a{overflow-wrap:anywhere}
+.kon-g{display:flex;flex-wrap:wrap;gap:28px 72px;margin-top:clamp(32px,5vh,56px)}
+.kon-g>div{flex:0 1 auto;min-width:min(240px,100%)}
+.kon-g p{margin-top:8px;font-size:19px;line-height:1.5}
+.kon-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:clamp(36px,6vh,64px);padding-top:18px;border-top:1px solid rgba(255,255,255,.28);font-size:13px;line-height:1.5;color:#D5E0F3}
+
+/* sports medicine: stress test chart */
+.hrw{margin-top:clamp(32px,4.5vw,64px);padding:clamp(18px,3vw,44px);border:1px solid var(--line);border-radius:20px;background:var(--white)}
+.hr{display:block;width:100%;height:auto;overflow:visible}
+.hr text{font-family:var(--fm);font-size:13px;fill:var(--muted)}
+.hr .ax{stroke:var(--line);stroke-width:1}
+.hr .dv{stroke:var(--line);stroke-width:1;stroke-dasharray:4 5}
+.hr .ld{fill:#C9D7EE;transform-box:fill-box;transform-origin:50% 100%}
+.hr .cv{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.hr .pk{fill:var(--red);transform-box:fill-box;transform-origin:50% 50%}
+.hrw.in .ld{animation:growY .7s var(--ease) both;animation-delay:calc(.3s + var(--d)*.12s)}
+.hrw.in .cv{animation:draw 2.6s cubic-bezier(.5,0,.3,1) .3s both}
+.hrw.in .pk{animation:pop .6s var(--ease) 2.1s both}
+.hr-leg{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-size:14px;color:var(--muted)}
+.hr-leg span{display:flex;align-items:center;gap:8px}
+.hr-leg i{width:18px;height:10px;border-radius:3px;background:#C9D7EE}
+.hr-leg i.l{height:3px;background:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:0 clamp(32px,5vw,80px);margin-top:clamp(36px,5vw,72px)}
+.two>div{padding:28px 0 8px;border-top:1px solid var(--ink)}
+.two h3{font-family:var(--fd);font-weight:700;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.042em}
+.two p{max-width:30em;margin-top:16px;font-size:19px;line-height:1.55;color:var(--ink2)}
+
+/* sports medicine: list of exams, detail blocks, ventilatory thresholds, preparation */
+.vg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start;margin-top:clamp(32px,4.5vw,64px)}
+.vl{border-bottom:1px solid var(--line)}
+.vl-r{padding:24px 0 28px;border-top:1px solid var(--line)}
+.vl-r h3{font-family:var(--fd);font-weight:600;font-size:clamp(28px,3.4vw,52px);line-height:1.05;letter-spacing:-.038em}
+.vl-k{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.vl-r p{max-width:32em;margin-top:10px;font-size:18px;line-height:1.55;color:var(--ink2)}
+.more{display:inline-block;margin-top:12px;padding-bottom:3px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/100% 2px no-repeat;transition:background-size .4s var(--ease),color .3s}
+.more:hover{color:var(--blue);background-size:0 2px}
+.vg-f .rc{aspect-ratio:4/3}
+.vnote{max-width:44em;margin-top:clamp(28px,3.4vw,48px);padding-left:22px;border-left:2px solid var(--red);font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--ink2)}
+.xd{margin-top:clamp(72px,10vw,150px);scroll-margin-top:calc(var(--nh) + 24px)}
+.xd-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.xd-g2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,5vw,80px);align-items:start;margin-top:clamp(16px,2vw,26px)}
+.xd-g2 .lead{margin-top:0}
+.xd-h{font-family:var(--fd);font-weight:700;font-size:clamp(34px,6.2vw,96px);line-height:1;letter-spacing:-.045em}
+.xd .lead{margin-top:clamp(16px,2vw,26px)}
+.xd-p{max-width:34em;margin-top:16px;color:var(--ink2)}
+.xd-pr p{max-width:34em;color:var(--ink2)}
+.xd-pr p+p{margin-top:14px}
+.xd-g .hrw,.vt-g .hrw{margin-top:0}
+.xd-w{margin-top:clamp(36px,4.6vw,64px)}
+.xd-wl{font-size:15px;color:var(--muted)}
+.p5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px clamp(18px,2.4vw,36px);margin:12px 0 0;padding-top:18px;border-top:1px solid var(--ink)}
+.p5 dt{font-family:var(--fd);font-weight:600;font-size:clamp(20px,2vw,28px);line-height:1.1;letter-spacing:-.03em}
+.p5 dd{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--ink2)}
+sub{font-size:.66em;line-height:0;letter-spacing:0}
+.vtw{margin-top:clamp(48px,6vw,88px)}
+.vt-h{margin:0;font-family:var(--fd);font-weight:600;font-size:clamp(28px,3.4vw,52px);line-height:1.05;letter-spacing:-.038em}
+.vt-i{max-width:34em;margin-top:12px;font-size:18px;color:var(--ink2)}
+.vt-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(24px,3vw,40px)}
+.vt{position:relative;padding-top:26px}
+.vt-m{position:absolute;top:0;left:calc(var(--x)/720*100%);transform:translateX(-50%);font-family:var(--fm);font-size:13px;font-weight:500;line-height:1.4;color:var(--ink)}
+.vt-z{display:grid;grid-template-columns:240fr 180fr 188fr;margin:8px 7.78% 0;font-size:13px;line-height:1.3;color:var(--muted)}
+.vt-z span{padding-right:8px}
+.hr .vb{fill:#E4EBF7}.hr .vb.b2{fill:#CDDAF0}
+.hr .vc{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.hr .vd{fill:var(--red);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:50% 50%}
+.hrw.in .vc{animation:draw 2.4s cubic-bezier(.5,0,.3,1) .3s both}
+.hrw.in .vb{animation:fadeIn .8s ease both;animation-delay:calc(1.2s + var(--d)*.5s)}
+.hrw.in .vd{animation:pop .6s var(--ease) both;animation-delay:calc(1.2s + var(--d)*.5s)}
+.hr-leg i.b{background:var(--blue)}
+.hr-leg i.d{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.th2>div+div{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.th2 h5{margin:0;font-family:var(--fd);font-weight:600;font-size:clamp(20px,1.9vw,24px);line-height:1.25;letter-spacing:-.025em}
+.th2 h5 b{display:inline-block;margin-right:10px;padding:2px 9px;border-radius:8px;background:var(--ink);color:#fff;font-family:var(--fm);font-weight:500;font-size:14px;letter-spacing:0;vertical-align:.14em}
+.th2 p{margin-top:10px;color:var(--ink2)}
+.pay{display:flex;align-items:flex-start;gap:18px;max-width:24em;margin-top:clamp(40px,5.4vw,80px);font-family:var(--fd);font-weight:600;font-size:clamp(26px,3.4vw,48px);line-height:1.08;letter-spacing:-.038em;text-wrap:balance}
+.pay .wv{margin-top:.42em}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+.pp>div{padding:26px 0 30px;border-top:1px solid var(--line)}
+.pp h3{font-family:var(--fd);font-weight:600;font-size:clamp(22px,2.3vw,32px);line-height:1.1;letter-spacing:-.03em}
+.pp p{max-width:32em;margin-top:10px;color:var(--ink2)}
+
+/* moving pictures: the poster is the first frame, a clip plays only while it is on screen */
+.rc{position:relative}
+.rc video{display:block;width:100%;height:100%;object-fit:cover}
+.mv-b{position:absolute;right:12px;bottom:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(11,26,51,.55);color:#fff;opacity:.75;transition:opacity .3s,background-color .3s}
+.mv-b:hover,.mv-b:focus-visible{opacity:1;background:var(--ink)}
+.mv-b svg{width:16px;height:16px;fill:currentColor}
+.rci.in video{animation:zoomOut 1.6s var(--ease) both}
+
+/* body scan: a pinned dark stage; scrolling turns the figure and then a scan line lays one tissue over another */
+.skn{position:relative;color:#fff;background:#071626}
+.skn-p{position:relative;overflow:hidden;background:linear-gradient(#051321 0,#0B1829 25%,#0C1829 50%,#071626 75%,#15273C 100%)}
+.skn-top{padding-block:clamp(48px,7vw,90px) 0}
+.skn h2{margin:0;font-family:var(--fd);font-weight:600;font-size:clamp(20px,1.9vw,28px);line-height:1.15;letter-spacing:-.03em;color:#D5E0F3}
+.skn-f,.sk-n{display:none}
+.skn-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:40px 28px;padding-block:32px 72px}
+.sk-m{width:100%;height:auto;margin-bottom:20px}
+.sk h3{font-family:var(--fd);font-weight:700;font-size:clamp(40px,4vw,56px);line-height:1;letter-spacing:-.045em}
+.sk p{max-width:24em;margin-top:18px;font-size:clamp(17px,1.45vw,21px);line-height:1.5;color:#D5E0F3}
+.sk-x{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-size:15px}
+.sk-x span{flex:0 0 100%;color:#A9B8D2;font-size:14px}
+.sk-x button{min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:none;font-weight:600;transition:background-color .3s,color .3s}
+.sk-x button:hover{background:#fff;color:var(--ink)}
+.skn :focus-visible{outline-color:#fff}
+.sk-c{position:absolute;z-index:3;right:clamp(20px,4vw,56px);bottom:16px;font-size:12px;color:#A9B8D2}
+.skn.live{height:520vh}
+.live .skn-p{position:sticky;top:0;height:100vh;height:100svh}
+.live .skn-top{position:absolute;left:0;right:0;top:var(--nh);z-index:3;padding-block:clamp(20px,4vh,44px) 0}
+.live .skn-f{display:block;position:absolute;top:calc(var(--nh) + 6px);bottom:0;left:50%;aspect-ratio:.45;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
+.live .skn-f::before{content:"";position:absolute;inset:0}
+.sk-i,.sk-r{position:absolute;inset:0;width:100%;height:100%}
+.sk-i:not([data-k="0"]){clip-path:inset(0 0 100% 0)}
+.sk-l{position:absolute;left:0;right:0;top:0;height:2px;background:var(--red);box-shadow:0 0 18px 3px rgba(238,36,38,.55);opacity:0}
+.live .sk-m{display:none}
+.live .skn-t{position:absolute;inset:0;z-index:2;display:block;padding-block:0;pointer-events:none}
+.live .sk{position:absolute;left:clamp(20px,4vw,56px);top:calc(50% + var(--nh)/2);width:min(31vw,400px);transform:translateY(calc(-50% + 26px));opacity:0;visibility:hidden;transition:opacity .4s ease,transform .7s var(--ease),visibility 0s .4s}
+.live .sk.on{opacity:1;visibility:visible;transform:translateY(-50%);pointer-events:auto;transition:opacity .5s ease .12s,transform .8s var(--ease) .1s,visibility 0s}
+.live .sk h3{font-size:clamp(56px,8vw,132px)}
+.live .sk-n{list-style:none;margin:0;position:absolute;left:0;right:0;top:calc(50% + var(--nh)/2);z-index:2;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+.sk-n button{position:relative;min-height:44px;padding:0 26px 0 12px;border:0;background:none;font-size:16px;font-weight:500;color:#A9B8D2;pointer-events:auto;transition:color .3s}
+.sk-n button::after{content:"";position:absolute;right:0;top:50%;width:14px;height:3px;margin-top:-1.5px;border-radius:2px;background:currentColor;opacity:.5;transform-origin:100% 50%;transition:background-color .3s,opacity .3s}
+.sk-n button:hover,.sk-n button.on{color:#fff}
+.sk-n button.on::after{background:var(--red);opacity:1}
+@media (min-width:1400px){.live .sk{left:calc((min(100vw,1320px) - 1320px)/2 + 56px)}}
+@media (max-width:860px){
+  .skn.live{height:460vh}
+  .live .skn-f{top:calc(var(--nh) + 44px);bottom:168px}
+  .live .skn-top{padding-top:14px}
+  .live .skn-t{background:linear-gradient(transparent 52%,rgba(7,22,38,.94) 76%)}
+  .live .sk{left:20px;right:20px;top:auto;bottom:30px;width:auto;transform:translateY(20px)}
+  .live .sk.on{transform:none}
+  .live .sk h3{font-size:clamp(44px,13vw,64px)}
+  .live .sk p{margin-top:8px;font-size:17px;line-height:1.4}
+  .live .sk-x{margin-top:12px}.live .sk-x span{display:none}
+  .live .sk-n{display:none}
+  .live .sk-c{display:block;left:20px;right:auto;bottom:8px}
+}
+
+/* full-screen film with words on it */
+.fm{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0B1A33}
+.fm>video,.st-p>video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hx{display:flex;flex-direction:column;justify-content:flex-end;min-height:max(560px,calc(100vh - var(--nh) - 38px));min-height:max(560px,calc(100svh - var(--nh) - 38px))}
+.hx>video{object-position:100% 30%}
+.hx::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,20,42,.72),rgba(7,20,42,.35) 45%,transparent 66%),linear-gradient(transparent 50%,rgba(7,20,42,.5))}
+.hx-in{width:100%;max-width:none;padding:clamp(28px,5vw,76px) clamp(20px,4vw,64px)}
+.hx .h1{max-width:66vw;font-size:clamp(50px,min(6.9vw,15vh),140px)}
+.hx .lead{max-width:29em;margin-top:clamp(18px,2.4vw,32px);color:#fff}
+.cta{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.hx .btn{background:#fff;color:var(--ink)}.hx .btn:hover{background:var(--red);color:#fff}
+.hx .lnk{color:#fff}.hx .lnk:hover{color:#fff}
+.hx .ln>span{animation:lineUp 1.1s var(--ease) both;animation-delay:calc(.12s + var(--l,0)*.11s)}
+.hx .lead{animation:rise .9s var(--ease) .5s both}
+.hx .cta{animation:rise .9s var(--ease) .62s both}
+.fm-c{position:absolute;right:68px;bottom:26px;font-size:12px;line-height:1.3;color:rgba(255,255,255,.85);text-shadow:0 0 8px rgba(7,20,42,.8)}
+.fm-t{padding:clamp(28px,5vw,76px) clamp(20px,4vw,64px)}
+
+/* scale: one film, two sentences */
+.st{position:relative;height:270vh;background:#051321;color:#fff}
+.st-p{position:sticky;top:0;isolation:isolate;overflow:hidden;height:100vh;height:100svh}
+.st-p::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,19,33,.78),rgba(5,19,33,.4) 55%,rgba(5,19,33,.1))}
+.st-p::after{content:"";position:absolute;inset:0;z-index:-1;background:#051321;opacity:var(--dk,0)}
+.st-b{position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);bottom:clamp(64px,12vh,130px)}
+.st-b .h1{max-width:9em;font-size:clamp(46px,min(8.6vw,15vh),140px)}
+.st-b p{max-width:32em;margin-top:26px;font-size:clamp(18px,1.6vw,23px);line-height:1.5}
+.st-b{transition:opacity .5s ease,transform .8s var(--ease)}
+.live2 .st-b:not(.on){opacity:0;transform:translateY(34px);pointer-events:none}
+.st:not(.live2){height:auto}.st:not(.live2) .st-p{position:relative;height:auto;padding-block:120px 90px}.st:not(.live2) .st-b{position:static;padding-inline:clamp(20px,4vw,64px)}.st:not(.live2) .st-b+.st-b{margin-top:80px}
+
+/* same weight, another body: the slider turns one figure into the other */
+.zs{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0B1829 0,#0C1829 45%,#071626 75%,#15273C 100%)}
+.zk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,72px);align-items:center;min-height:min(960px,100vh);padding-block:clamp(56px,7vw,96px)}
+.zk .h2{max-width:8em}
+.zk .lead{margin-top:22px;color:#D5E0F3}
+.zk-fig{position:relative;justify-self:center;height:min(860px,calc(100vh - var(--nh) - 40px));aspect-ratio:.45;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent),linear-gradient(transparent 0,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent),linear-gradient(transparent 0,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.zk-fig img,.zk-fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.zk-b{margin-top:clamp(24px,3.4vh,44px);max-width:600px}
+.zk-r{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.zk-r output{font-size:22px;font-variant-numeric:tabular-nums}
+.zk input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:4px 0 8px;background:none;cursor:pointer}
+.zk input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#C5484C,#E9C46F)}
+.zk input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#C5484C,#E9C46F)}
+.zk input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.zk input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.zk-d{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 24px;margin:14px 0 0}
+.zk-d dt{max-width:11em;font-size:15px;line-height:1.35;color:#B9C6DE}
+.zk-d dd{margin:6px 0 0;font-family:var(--fd);font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zk-e{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25)}
+.zk-e b{display:block;margin-top:6px;font-family:var(--fd);font-weight:700;font-size:clamp(46px,6vw,92px);line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zk-e small{font-size:18px;font-weight:500;letter-spacing:0;color:#B9C6DE}
+.zk .cap{max-width:44em;margin-top:18px;font-size:13px;line-height:1.5;color:#B9C6DE}
+@media (max-width:860px){
+  .zk{grid-template-columns:minmax(0,1fr);min-height:0}
+  .zk>div:first-child{display:contents}
+  .zk-h{order:1}.zk-fig{order:2;height:min(520px,62vh)}.zk-b{order:3;margin-top:0;max-width:none}
+}
+
+/* exams: the film holds the left half of the screen, the details scroll on the right */
+.xm-t{padding-block:clamp(72px,9vw,140px) clamp(36px,4vw,64px)}
+.xm{position:relative}
+.xs{display:none}
+.xa1{scroll-margin-top:calc(var(--nh) + 8px)}
+.xa1-i{width:100%;min-width:0}
+.xa1 .pv-b{padding:26px 20px 64px;margin:0}
+.xa1 .pv-h>div{min-width:0}
+.xa1[data-e="4"] .trc{display:none}
+.xa1 .pv-h .trc{width:clamp(84px,9vw,150px)}
+.xa1 .rc{border-radius:0;aspect-ratio:16/9}
+.xa1 .pv-n{font-weight:700;font-size:clamp(38px,4.4vw,74px);line-height:1;letter-spacing:-.045em}
+.xa1 .pv-t{font-size:clamp(18px,1.4vw,21px)}
+.xa1 .pv-h{align-items:flex-start}
+@media (min-width:861px){
+  .xm{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr)}
+  .xs{display:block;position:sticky;top:var(--nh);height:calc(100vh - var(--nh));overflow:hidden;background:#0B1A33;isolation:isolate}
+  .xs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s ease,transform 1.4s var(--ease)}
+  .xs video.on{opacity:1;transform:none;z-index:1}
+  .xs::after{content:"";position:absolute;inset:auto 0 0;z-index:2;height:44%;background:linear-gradient(transparent,rgba(7,20,42,.82))}
+  .xs-n{position:absolute;left:clamp(20px,4vw,64px);right:80px;bottom:52px;z-index:3;display:flex;flex-wrap:wrap;gap:8px}
+  .xs-n button{min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(7,20,42,.35);color:#fff;font-weight:600;font-size:15px;transition:background-color .3s,color .3s}
+  .xs-n button:hover{background:rgba(7,20,42,.8)}
+  .xs-n button.on{background:#fff;color:var(--ink);border-color:#fff}
+  .xs .fm-c{left:clamp(20px,4vw,64px);right:auto;bottom:20px;z-index:3}
+  .xs .mv-b{z-index:4;right:20px;bottom:20px}
+  .xa1{display:flex;align-items:center;min-height:calc(100vh - var(--nh));scroll-margin-top:var(--nh)}
+  .xa1+.xa1{border-top:1px solid var(--line)}
+  .xa1 .rc,.xa1 .cap{display:none}
+  .xa1 .pv-b{width:100%;max-width:720px;padding:56px clamp(28px,4vw,72px)}
+}
+
+/* course of a visit */
+.pl{display:flex;align-items:flex-end;min-height:min(820px,86vh)}
+.pl::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,rgba(7,20,42,.8))}
+.pl .h1{font-size:clamp(46px,8vw,132px)}
+.sp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--blue);color:#fff}
+.sp li{display:flex;flex-direction:column;padding:clamp(28px,3vw,52px) clamp(20px,2.4vw,44px) clamp(36px,4vw,64px);border-left:1px solid rgba(255,255,255,.28)}
+.sp li:first-child{border-left:0;padding-left:clamp(20px,4vw,64px)}
+.sp span{font-size:14px;color:#D5E0F3}
+.sp h3{margin:10px 0 16px;font-family:var(--fd);font-weight:700;font-size:clamp(28px,2.7vw,46px);line-height:1.02;letter-spacing:-.04em}
+.sp p{font-size:17px;line-height:1.55}
+.sp a{color:#fff}.sp a:hover{color:#D5E0F3}
+.sp .big{margin-top:18px;font-family:var(--fd);font-weight:700;font-size:clamp(26px,2.5vw,40px);line-height:1.1;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.sp .more{align-self:flex-start;background-image:linear-gradient(#fff,#fff)}
+@media (max-width:1100px){.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.sp li:nth-child(odd){border-left:0;padding-left:clamp(20px,4vw,64px)}.sp li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.28)}}
+@media (max-width:640px){.sp{grid-template-columns:minmax(0,1fr)}.sp li{border-left:0;padding:28px 20px 34px}.sp li+li{border-top:1px solid rgba(255,255,255,.28)}}
+.cr{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:stretch}
+.cr .rc{border-radius:0;min-height:min(720px,80vh)}
+.cr-t{display:flex;flex-direction:column;justify-content:center;gap:34px;padding:clamp(48px,6vw,100px) clamp(28px,4vw,72px)}
+.cr-t h3{font-family:var(--fd);font-weight:600;font-size:clamp(24px,2vw,32px);line-height:1.15;letter-spacing:-.03em}
+.cr-t p{max-width:34em;margin-top:8px;color:var(--ink2)}
+.cr .fm-c{right:68px}
+@media (max-width:860px){.cr{grid-template-columns:minmax(0,1fr)}.cr .rc{min-height:0;aspect-ratio:16/10}.cr-t{padding:40px 20px 24px}}
+.band{height:min(760px,78vh)}
+#cmz-programy{padding-top:clamp(72px,10vw,150px)!important}
+.sec{scroll-margin-top:calc(var(--nh) + 4px)}
+@media (max-width:860px){
+  .hx>video{height:66%;object-position:80% 0}
+  .hx .mv-b{bottom:auto;top:14px}
+  .pl .fm-t{padding-bottom:72px}
+  .hx{min-height:calc(100svh - var(--nh) - 60px)}
+  .hx::before{background:linear-gradient(transparent 26%,rgba(11,26,51,.8) 48%,#0B1A33 66%)}
+  .hx-in{padding:24px 20px 56px}
+  .hx .h1{max-width:none;font-size:clamp(40px,min(12vw,7.6vh),72px)}
+  .fm-c{right:66px;bottom:22px}
+  .hx .fm-c{right:20px}
+  .st-p::before{background:linear-gradient(rgba(5,19,33,.1),rgba(5,19,33,.75) 70%)}
+}
+
+/* motion: resting state is always visible; classes only add an entrance */
+.r.in{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
+.rl.in .ln>span{animation:lineUp 1s var(--ease) both;animation-delay:calc(var(--l,0)*90ms)}
+.rci.in{animation:clipIn 1.2s var(--ease) both}
+.rci.in img{animation:zoomOut 1.6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes lineUp{from{transform:translateY(108%)}}
+@keyframes clipIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes zoomOut{from{transform:scale(1.2)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes digit{from{transform:translateY(105%)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes cgShow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes cgHide{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes scan{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes cgScan{0%{top:0;opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes par{from{transform:translateY(-5%) scale(1.12)}to{transform:translateY(5%) scale(1.12)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){.par{animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}
+}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .7s var(--ease) both}
+@keyframes vtOut{to{opacity:0;transform:translateY(-26px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(46px)}}
+
+@media (min-width:900px) and (min-height:600px){
+  .world{background:var(--blue)}
+  .world>.main{position:relative;z-index:2;background:var(--paper);border-radius:0 0 44px 44px;box-shadow:0 34px 60px -34px rgba(11,26,51,.55)}
+  .world>.kon{position:sticky;bottom:0;z-index:1}
+}
+@media (max-width:1100px){.tl{display:none}.pm{display:block}}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
+.world>.kon.flat{position:relative;bottom:auto}
+@media (max-width:1000px) and (min-width:861px){.p5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .vg,.xd-g,.xd-g2,.vt-g,.pp{grid-template-columns:minmax(0,1fr)}
+  .p5{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){.sw a{white-space:normal;text-wrap:balance;padding:8px 10px;line-height:1.2}}
+@media (max-width:420px){.dlr a{white-space:normal;text-align:right}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<div class="draft">Pracovní návrh webu k&nbsp;připomínkám. Nejde o&nbsp;oficiální stránku nemocnice.</div>
+
+<header class="nav" id="nav">
+<div class="nav-in">
+<a class="logo" href="#cmz" aria-label="Moravskoslezská nemocnice Frýdek-Místek, na začátek stránky"><img src="logo-nemocnice-fm.svg" alt="Moravskoslezská nemocnice Frýdek-Místek" width="243" height="54"></a>
+<nav class="sw" aria-label="Pracoviště">
+<a href="#tv" data-go="tv">Tělovýchovné lékařství</a>
+<a href="#cmz" data-go="cmz">Centrum metabolického zdraví</a>
+<i class="sw-th" aria-hidden="true"></i>
+</nav>
+<button type="button" class="mn" aria-expanded="false">Menu</button>
+<nav class="anc" aria-label="Sekce stránky" data-w="cmz">
+<a href="#cmz-vysetreni">Vyšetření</a><a href="#cmz-prubeh">Průběh</a><a href="#cmz-programy">Ceník</a><a href="#cmz-tym">Tým</a><a href="#cmz-stazeni">Ke stažení</a><a href="#cmz-kontakt">Kontakty</a>
+</nav>
+<nav class="anc" aria-label="Sekce stránky" data-w="tv">
+<a href="#tv-vysetreni">Vyšetření</a><a href="#tv-cenik">Ceník</a><a href="#tv-priprava">Příprava</a><a href="#tv-tym">Tým</a><a href="#tv-stazeni">Ke stažení</a><a href="#tv-kontakt">Kontakty</a>
+</nav>
+<a class="btn btn-s" href="#cmz-kontakt" data-w="cmz">Objednat se</a>
+<a class="btn btn-s" href="#tv-kontakt" data-w="tv">Objednat se</a>
+</div>
+</header>
+
+<!-- ============ Centrum metabolického zdraví ============ -->
+<div class="world" data-w="cmz" id="cmz">
+<main class="main">
+
+<section class="fm hx">
+<video class="mv" muted loop playsinline preload="none" poster="uvod-v.jpg" aria-label="Usměvavá pacientka v chodbě centra, v pozadí recepce"><source src="uvod.mp4" type="video/mp4"></video>
+<div class="hx-in">
+<h1 class="h1"><span class="ln"><span>Změříme, co váha</span></span> <span class="ln" style="--l:1"><span>neukáže.</span></span></h1>
+<p class="lead">Svaly, tuk, kosti i&nbsp;klidový výdej energie. Podle výsledků testů vám sestavíme individuální plán výživy a&nbsp;pohybu.</p>
+<div class="cta"><a class="btn mag" href="#cmz-kontakt">Objednat se <span class="ar" aria-hidden="true">→</span></a><a class="lnk" href="#cmz-programy">Programy a&nbsp;ceník</a></div>
+</div>
+<p class="fm-c">Ilustrační záběr vytvořený AI</p>
+</section>
+
+<section class="st" id="cmz-pribeh">
+<div class="st-p">
+<video class="mv" muted loop playsinline preload="none" poster="vaha-v.jpg" aria-label="Bosé nohy na osobní váze"><source src="vaha.mp4" type="video/mp4"></video>
+<div class="st-b on"><h2 class="h1">Váha řekne kolik.</h2><p>Číslo na váze ani BMI nerozliší sval od tuku. Neukážou tuk uložený kolem orgánů ani to, kolik energie vaše tělo skutečně potřebuje.</p></div>
+<div class="st-b"><h2 class="h1">My řekneme z&nbsp;čeho.</h2><p>Kosti, svaly, tuk a&nbsp;energie. Každou z&nbsp;těchto čtyř věcí umíme změřit zvlášť.</p></div>
+<p class="fm-c">Ilustrační záběr vytvořený AI</p>
+</div>
+</section>
+
+<section class="skn" id="cmz-sken" aria-labelledby="skn-h">
+<div class="skn-p">
+<div class="w skn-top"><h2 id="skn-h">Co v&nbsp;těle změříme</h2></div>
+<div class="skn-f">
+<img class="sk-i" data-k="0" src="telo-kosti.webp" alt="Průhledná figura s viditelnou kostrou" width="900" height="2000" loading="lazy" decoding="async">
+<img class="sk-i" data-k="1" src="telo-svaly.webp" alt="Tatáž figura s vrstvou svalů" width="900" height="2000" loading="lazy" decoding="async">
+<img class="sk-i" data-k="2" src="telo-tuk.webp" alt="Tatáž figura s podkožním a viscerálním tukem" width="900" height="2000" loading="lazy" decoding="async">
+<img class="sk-i" data-k="3" src="telo-energie.webp" alt="Tatáž figura, kde teplé barvy naznačují klidový výdej energie v mozku, srdci, játrech a svalech" width="900" height="2000" loading="lazy" decoding="async">
+<canvas class="sk-r" width="540" height="1200" aria-hidden="true"></canvas>
+<i class="sk-l" aria-hidden="true"></i>
+</div>
+<div class="w skn-t">
+<article class="sk on" data-k="0"><img class="sk-m" src="telo-kosti.webp" alt="" width="900" height="2000" loading="lazy" decoding="async"><h3>Kosti</h3><p>Hustota kostí v&nbsp;celém těle.</p><div class="sk-x"><span>Čím měříme</span><button type="button" data-x="2">Celotělová DEXA</button></div></article>
+<article class="sk" data-k="1"><img class="sk-m" src="telo-svaly.webp" alt="" width="900" height="2000" loading="lazy" decoding="async"><h3>Svaly</h3><p>Kolik jich máte, kde je máte a&nbsp;jakou mají sílu.</p><div class="sk-x"><span>Čím měříme</span><button type="button" data-x="0">InBody</button><button type="button" data-x="2">DEXA</button><button type="button" data-x="3">Handgrip</button></div></article>
+<article class="sk" data-k="2"><img class="sk-m" src="telo-tuk.webp" alt="" width="900" height="2000" loading="lazy" decoding="async"><h3>Tuk</h3><p>Podkožní i&nbsp;viscerální, tedy ten uložený kolem orgánů.</p><div class="sk-x"><span>Čím měříme</span><button type="button" data-x="2">Celotělová DEXA</button><button type="button" data-x="0">InBody</button></div></article>
+<article class="sk" data-k="3"><img class="sk-m" src="telo-energie.webp" alt="" width="900" height="2000" loading="lazy" decoding="async"><h3>Energie</h3><p>Kolik energie spálíte v&nbsp;klidu a&nbsp;co právě spalujete, jestli tuky, nebo sacharidy.</p><div class="sk-x"><span>Čím měříme</span><button type="button" data-x="1">Nepřímá kalorimetrie</button></div></article>
+</div>
+<ol class="w sk-n"><li><button type="button" data-s="0" class=on>Kosti</button></li><li><button type="button" data-s="1">Svaly</button></li><li><button type="button" data-s="2">Tuk</button></li><li><button type="button" data-s="3">Energie</button></li></ol>
+<p class="sk-c">Ilustrace vytvořená AI</p>
+</div>
+</section>
+
+<section class="zs" id="cmz-zkuste">
+<div class="w zk">
+<div>
+<div class="zk-h">
+<h2 class="h2">Stejná váha, jiné tělo</h2>
+<p class="lead">Váha zůstane pořád na 80&nbsp;kg. Posuňte podíl tuku a&nbsp;sledujte, jak se změní tělo i&nbsp;energie, kterou spálí v&nbsp;klidu.</p>
+</div>
+<div class="zk-b">
+<div class="zk-r"><label for="zk-t">Podíl tuku</label><output id="zk-p" for="zk-t">20&nbsp;%</output></div>
+<input type="range" id="zk-t" min="12" max="45" step="1" value="20">
+<dl class="zk-d">
+<div><dt>Hmotnost</dt><dd>80&nbsp;kg</dd></div>
+<div><dt>Tuk</dt><dd><span id="zk-fk">16</span>&nbsp;kg</dd></div>
+<div><dt>Svaly, kosti a&nbsp;ostatní tkáně</dt><dd><span id="zk-lk">64</span>&nbsp;kg</dd></div>
+</dl>
+<div class="zk-e"><span>Odhad klidového výdeje</span><b><span id="zk-k">1&nbsp;750</span> kcal <small>za den</small></b></div>
+<p class="cap">Orientační odhad podle rovnice Katch-McArdle. Skutečný klidový výdej se u&nbsp;jednotlivých lidí liší, proto ho měříme kalorimetrií. Figura je ilustrace vytvořená AI, ne přesný model.</p>
+</div>
+</div>
+<div class="zk-fig" role="img" aria-label="Průhledná figura muže, na které se podle posuvníku mění poměr svalů a tuku"><img src="premena.webp" alt="" width="540" height="1200" loading="lazy"><canvas id="zk-c" width="540" height="1200"></canvas></div>
+</div>
+</section>
+
+<section id="cmz-vysetreni" class="sec" style="padding:0">
+<div class="w xm-t"><h2 class="h2 rl"><span class="ln"><span>Prováděná vyšetření</span></span></h2></div>
+<div class="xm">
+<div class="xs">
+<video class="xv on" muted loop playsinline preload="none" poster="inbody-v.jpg" aria-label="Pacientka stojí naboso na analyzátoru složení těla a drží madla" style="object-position:60% 50%"><source src="inbody.mp4" type="video/mp4"></video>
+<video class="xv" muted loop playsinline preload="none" poster="kalorimetrie-v.jpg" aria-label="Pacientka leží v klidu přikrytá dekou a dýchá do masky kalorimetru" style="object-position:52% 50%"><source src="kalorimetrie.mp4" type="video/mp4"></video>
+<video class="xv" muted loop playsinline preload="none" poster="dxa-v.jpg" aria-label="Pacientka leží na stole celotělového přístroje DEXA" style="object-position:30% 50%"><source src="dxa.mp4" type="video/mp4"></video>
+<video class="xv" muted loop playsinline preload="none" poster="handgrip-v.jpg" aria-label="Ruka pacienta svírá digitální měřič síly stisku" style="object-position:14% 50%"><source src="handgrip.mp4" type="video/mp4"></video>
+<video class="xv" muted loop playsinline preload="none" poster="ergometr-v.jpg" aria-label="Pacient s dýchací maskou šlape na bicyklovém ergometru, lékařka sleduje EKG" style="object-position:24% 50%"><source src="ergometr.mp4" type="video/mp4"></video>
+<video class="xv" muted loop playsinline preload="none" poster="laborator-v.jpg" aria-label="Ruce sestry v rukavicích vkládají zkumavku s krví do stojánku" style="object-position:46% 50%"><source src="laborator.mp4" type="video/mp4"></video>
+<div class="xs-n"><button type="button" data-p="0" class=on>InBody</button><button type="button" data-p="1">Kalorimetrie</button><button type="button" data-p="2">DEXA</button><button type="button" data-p="3">Handgrip</button><button type="button" data-p="4">Spiroergometrie</button><button type="button" data-p="5">Odběry</button></div>
+<p class="fm-c">Ilustrační záběr vytvořený AI</p>
+</div>
+<div>
+<article class="xa1" data-e="0" id="cmz-x0">
+<div class="xa1-i">
+<div class="rc"><video class="mv" muted loop playsinline preload="none" poster="inbody-v.jpg" aria-label="Pacientka stojí naboso na analyzátoru složení těla a drží madla"><source src="inbody.mp4" type="video/mp4"></video></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Složení těla</span><h3 class="pv-n">InBody 970S</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><rect class="tb" x="0" y="4" width="150" height="7" rx="3.5" style="--d:0"/><rect class="tb" x="0" y="18" width="128" height="7" rx="3.5" style="--d:1"/><rect class="tb t2" x="0" y="32" width="214" height="7" rx="3.5" style="--d:2"/><rect class="tb" x="0" y="46" width="176" height="7" rx="3.5" style="--d:3"/><rect class="tb" x="0" y="60" width="160" height="7" rx="3.5" style="--d:4"/></svg></div>
+<p class="pv-t">Neinvazivní vyšetření složení těla pomocí bioelektrické impedanční analýzy (BIA). Využívá průchod slabého, pro organismus bezpečného elektrického proudu tělem a&nbsp;měří odpor jednotlivých tkání.</p>
+<div class="xg"><div><p class="xg-t">Co hodnotí</p><ul><li>Celková tělesná voda</li><li>Intracelulární a&nbsp;extracelulární voda</li><li>Tuková hmota (BFM) a&nbsp;procento tělesného tuku (PBF)</li><li>Svalová hmota (SMM)</li><li>Beztuková hmota (FFM)</li><li>Viscerální tuk</li><li>Segmentální analýza: rozložení svalové a&nbsp;tukové hmoty v&nbsp;jednotlivých částech těla (horní a&nbsp;dolní končetiny, trup)</li></ul></div><div><p class="xg-t">K&nbsp;čemu slouží</p><ul><li>Hodnocení nutričního stavu a&nbsp;obezity</li><li>Rozlišení nadměrného množství tuku a&nbsp;nízké svalové hmoty</li><li>Diagnostika rizika sarkopenické obezity</li><li>Sledování efektu redukce hmotnosti a&nbsp;pohybové intervence</li><li>Kontrola změn hydratace</li></ul></div></div><p class="xa">Přístroj určí také tělesný somatotyp a&nbsp;navrhne možnosti úpravy, například redukci tukové tkáně nebo zachování objemu svalové tkáně.</p><dl class="fx"><div><dt>Jak dlouho</dt><dd>Výsledek je k&nbsp;dispozici za pár okamžiků.</dd></div><div><dt>Příprava</dt><dd>Pokud máte kardiostimulátor, řekněte nám to předem.</dd></div><div><dt>Opakování</dt><dd>Měření je vhodné vždy opakovat za stejných podmínek: v&nbsp;podobnou denní dobu a&nbsp;s&nbsp;podobným množstvím jídla a&nbsp;pití před testem.</dd></div><div><dt>Výsledek</dt><dd>Můžete jej konzultovat s&nbsp;nutriční terapeutkou, případně podle zvoleného vyšetření s&nbsp;lékařem.</dd></div></dl>
+</div>
+</div>
+</article>
+<article class="xa1" data-e="1" id="cmz-x1">
+<div class="xa1-i">
+<div class="rc"><video class="mv" muted loop playsinline preload="none" poster="kalorimetrie-v.jpg" aria-label="Pacientka leží v klidu přikrytá dekou a dýchá do masky kalorimetru"><source src="kalorimetrie.mp4" type="video/mp4"></video></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Klidový metabolismus</span><h3 class="pv-n">Nepřímá kalorimetrie</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp" pathLength="1" d="M0.0 24.0 C2.0 25.3 8.0 29.9 12.0 31.8 C16.0 33.6 20.0 35.0 24.0 35.0 C28.0 35.0 32.0 33.6 36.0 31.8 C40.0 29.9 44.0 26.6 48.0 24.0 C52.0 21.4 56.0 18.1 60.0 16.2 C64.0 14.4 68.0 13.0 72.0 13.0 C76.0 13.0 80.0 14.4 84.0 16.2 C88.0 18.1 92.0 21.4 96.0 24.0 C100.0 26.6 104.0 29.9 108.0 31.8 C112.0 33.6 116.0 35.0 120.0 35.0 C124.0 35.0 128.0 33.6 132.0 31.8 C136.0 29.9 140.0 26.6 144.0 24.0 C148.0 21.4 152.0 18.1 156.0 16.2 C160.0 14.4 164.0 13.0 168.0 13.0 C172.0 13.0 176.0 14.4 180.0 16.2 C184.0 18.1 188.0 21.4 192.0 24.0 C196.0 26.6 200.0 29.9 204.0 31.8 C208.0 33.6 212.0 35.0 216.0 35.0 C220.0 35.0 224.0 33.6 228.0 31.8 C232.0 29.9 238.0 25.3 240.0 24.0"/><path class="tp t2" pathLength="1" d="M0.0 58.7 C2.0 58.9 8.0 60.2 12.0 59.8 C16.0 59.4 20.0 57.9 24.0 56.3 C28.0 54.7 32.0 52.1 36.0 50.3 C40.0 48.5 44.0 46.3 48.0 45.3 C52.0 44.2 56.0 43.8 60.0 44.2 C64.0 44.6 68.0 46.1 72.0 47.7 C76.0 49.3 80.0 51.9 84.0 53.7 C88.0 55.5 92.0 57.7 96.0 58.7 C100.0 59.8 104.0 60.2 108.0 59.8 C112.0 59.4 116.0 57.9 120.0 56.3 C124.0 54.7 128.0 52.1 132.0 50.3 C136.0 48.5 140.0 46.3 144.0 45.3 C148.0 44.2 152.0 43.8 156.0 44.2 C160.0 44.6 164.0 46.1 168.0 47.7 C172.0 49.3 176.0 51.9 180.0 53.7 C184.0 55.5 188.0 57.7 192.0 58.7 C196.0 59.8 200.0 60.2 204.0 59.8 C208.0 59.4 212.0 57.9 216.0 56.3 C220.0 54.7 224.0 52.1 228.0 50.3 C232.0 48.5 238.0 46.1 240.0 45.3" style="--d:2"/></svg></div>
+<p class="pv-t">Změří, kolik energie vaše tělo spálí v&nbsp;klidu a&nbsp;v&nbsp;jakém poměru spaluje tuky a&nbsp;sacharidy. Pohodlně odpočíváte a&nbsp;dýcháte do masky, přístroj průběžně analyzuje vdechovaný a&nbsp;vydechovaný vzduch.</p>
+<dl class="fx"><div><dt>Průběh</dt><dd>Měření probíhá vleže, v&nbsp;klidném prostředí. Dýcháte do masky, která obepíná nos i&nbsp;ústa. Během testu nemluvíte a&nbsp;nehýbete se, pro pohodlí vás přikryjeme dekou.</dd></div><div><dt>Jak dlouho</dt><dd>Celkem 40 až 45&nbsp;minut: příprava na místě asi 15&nbsp;minut, vlastní měření 20 až 25&nbsp;minut.</dd></div><div><dt>Příprava</dt><dd>Přijďte ráno nalačno, 10 až 12&nbsp;hodin bez jídla a&nbsp;slazených nápojů. Pít můžete jen vodu. Den předem a&nbsp;ráno před vyšetřením vynechte kávu a&nbsp;cigarety, den předem také náročný trénink.</dd></div><div><dt>Výsledek</dt><dd>Spolu s&nbsp;ostatními testy jej s&nbsp;vámi probere odesílající lékař. Pokud jste se objednali sami, pak jeden z&nbsp;lékařů centra.</dd></div></dl>
+</div>
+</div>
+</article>
+<article class="xa1" data-e="2" id="cmz-x2">
+<div class="xa1-i">
+<div class="rc"><video class="mv" muted loop playsinline preload="none" poster="dxa-v.jpg" aria-label="Pacientka leží na stole celotělového přístroje DEXA"><source src="dxa.mp4" type="video/mp4"></video></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Kosti, svaly, tuk</span><h3 class="pv-n">Celotělová DEXA</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><line class="tv" x1="12" x2="12" y1="24.5" y2="47.5" style="--d:1"/><line class="tv" x1="18" x2="18" y1="22.1" y2="49.9" style="--d:2"/><line class="tv" x1="24" x2="24" y1="22.6" y2="49.4" style="--d:3"/><line class="tv" x1="30" x2="30" y1="26.2" y2="45.8" style="--d:4"/><line class="tv" x1="36" x2="36" y1="31.5" y2="40.5" style="--d:5"/><line class="tv" x1="42" x2="42" y1="16.0" y2="56.0" style="--d:6"/><line class="tv" x1="48" x2="48" y1="16.6" y2="55.4" style="--d:7"/><line class="tv" x1="54" x2="54" y1="17.1" y2="54.9" style="--d:8"/><line class="tv" x1="60" x2="60" y1="17.7" y2="54.3" style="--d:9"/><line class="tv" x1="66" x2="66" y1="18.2" y2="53.8" style="--d:10"/><line class="tv" x1="72" x2="72" y1="18.8" y2="53.2" style="--d:11"/><line class="tv" x1="78" x2="78" y1="19.3" y2="52.7" style="--d:12"/><line class="tv" x1="84" x2="84" y1="19.9" y2="52.1" style="--d:13"/><line class="tv" x1="90" x2="90" y1="20.4" y2="51.6" style="--d:14"/><line class="tv" x1="96" x2="96" y1="21.0" y2="51.0" style="--d:15"/><line class="tv" x1="102" x2="102" y1="20.2" y2="51.8" style="--d:16"/><line class="tv" x1="108" x2="108" y1="19.4" y2="52.6" style="--d:17"/><line class="tv" x1="114" x2="114" y1="18.5" y2="53.5" style="--d:18"/><line class="tv" x1="120" x2="120" y1="19.2" y2="52.8" style="--d:19"/><line class="tv" x1="126" x2="126" y1="19.8" y2="52.2" style="--d:20"/><line class="tv" x1="132" x2="132" y1="20.4" y2="51.6" style="--d:21"/><line class="tv" x1="138" x2="138" y1="21.0" y2="51.0" style="--d:22"/><line class="tv" x1="144" x2="144" y1="21.6" y2="50.4" style="--d:23"/><line class="tv" x1="150" x2="150" y1="22.3" y2="49.7" style="--d:24"/><line class="tv" x1="156" x2="156" y1="22.9" y2="49.1" style="--d:25"/><line class="tv" x1="162" x2="162" y1="23.5" y2="48.5" style="--d:26"/><line class="tv" x1="168" x2="168" y1="24.1" y2="47.9" style="--d:27"/><line class="tv" x1="174" x2="174" y1="24.7" y2="47.3" style="--d:28"/><line class="tv" x1="180" x2="180" y1="25.3" y2="46.7" style="--d:29"/><line class="tv" x1="186" x2="186" y1="25.9" y2="46.1" style="--d:30"/><line class="tv" x1="192" x2="192" y1="26.5" y2="45.5" style="--d:31"/><line class="tv" x1="198" x2="198" y1="27.1" y2="44.9" style="--d:32"/><line class="tv" x1="204" x2="204" y1="27.8" y2="44.2" style="--d:33"/><line class="tv" x1="210" x2="210" y1="28.4" y2="43.6" style="--d:34"/><line class="tv" x1="216" x2="216" y1="29.0" y2="43.0" style="--d:35"/><line class="tv" x1="222" x2="222" y1="29.6" y2="42.4" style="--d:36"/><line class="tv" x1="228" x2="228" y1="28.0" y2="44.0" style="--d:37"/><line class="tv" x1="234" x2="234" y1="28.0" y2="44.0" style="--d:38"/><line class="tv t2" x1="150" x2="150" y1="3" y2="69" style="--d:24"/></svg></div>
+<p class="pv-t">Rentgenové vyšetření s&nbsp;velmi nízkou dávkou záření. Rozliší kosti, svaly a&nbsp;tuk v&nbsp;každé části těla, i&nbsp;tuk uložený kolem orgánů. Během snímání ležíte v&nbsp;klidu na zádech.</p>
+<dl class="fx"><div><dt>Kde</dt><dd>Denzitometrie, radiodiagnostické oddělení, budova E, 3.&nbsp;NP.</dd></div><div><dt>Jak dlouho</dt><dd>Samotné snímání trvá několik minut, celá návštěva asi 15&nbsp;minut. <span class="ph">ověřit</span></dd></div><div><dt>Příprava</dt><dd>Zvláštní příprava není nutná. Vezměte si pohodlné oblečení bez kovových částí. Těhotenství nebo nedávné vyšetření s&nbsp;kontrastní látkou nám oznamte předem.</dd></div><div><dt>Výsledek</dt><dd>Podle zvoleného vyšetření vám výsledek vydá sestra, nebo jej s&nbsp;vámi probere nutriční terapeutka či lékař.</dd></div></dl>
+</div>
+</div>
+</article>
+<article class="xa1" data-e="3" id="cmz-x3">
+<div class="xa1-i">
+<div class="rc"><video class="mv" muted loop playsinline preload="none" poster="handgrip-v.jpg" aria-label="Ruka pacienta svírá digitální měřič síly stisku"><source src="handgrip.mp4" type="video/mp4"></video></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Svalová síla</span><h3 class="pv-n">Handgrip</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp" pathLength="1" d="M0.0 64.0 C3.3 63.7 13.3 67.0 20.0 62.0 C26.7 57.0 34.0 42.2 40.0 34.0 C46.0 25.8 50.7 17.2 56.0 13.0 C61.3 8.8 66.0 9.0 72.0 9.0 C78.0 9.0 85.3 12.8 92.0 13.0 C98.7 13.2 105.3 9.8 112.0 10.0 C118.7 10.2 125.3 13.7 132.0 14.0 C138.7 14.3 145.7 10.7 152.0 12.0 C158.3 13.3 163.7 15.7 170.0 22.0 C176.3 28.3 183.0 43.3 190.0 50.0 C197.0 56.7 203.7 59.7 212.0 62.0 C220.3 64.3 235.3 63.7 240.0 64.0"/><circle class="td" cx="72" cy="9" r="4.5"/></svg></div>
+<p class="pv-t">Rychlé neinvazivní vyšetření síly stisku ruky pomocí ručního dynamometru (u&nbsp;nás Kern MAP). Jde o&nbsp;nepřímý ukazatel svalové síly, funkčního stavu kosterního svalstva a&nbsp;nutričního stavu pacienta.</p>
+<div class="xg"><div><p class="xg-t">Co pomáhá hodnotit</p><ul><li>Svalovou slabost a&nbsp;riziko sarkopenie</li><li>Malnutrici a&nbsp;nutriční stav</li><li>Funkční zdatnost a&nbsp;fyzickou výkonnost</li><li>Efekt nutriční a&nbsp;pohybové intervence</li></ul></div><div><p class="xg-t">Jak probíhá</p><ul><li>Vsedě, loket v&nbsp;úhlu 90°</li><li>Maximální stisk dynamometru po dobu 3 až 5&nbsp;sekund</li><li>Tři pokusy, počítá se maximum</li></ul></div></div><dl class="fx"><div><dt>Hodnocení</dt><dd>Snížená svalová síla: u&nbsp;mužů pod 27&nbsp;kg, u&nbsp;žen pod 16&nbsp;kg.</dd></div></dl>
+</div>
+</div>
+</article>
+<article class="xa1" data-e="4" id="cmz-x4">
+<div class="xa1-i">
+<div class="rc"><video class="mv" muted loop playsinline preload="none" poster="ergometr-v.jpg" aria-label="Pacient s dýchací maskou šlape na bicyklovém ergometru, lékařka sleduje EKG"><source src="ergometr.mp4" type="video/mp4"></video></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Zdatnost srdce a&nbsp;plic</span><h3 class="pv-n">Spiroergometrie</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><path class="tp tn" pathLength="1" d="M0 64H30V56H60V48H90V40H120V32H150V24H180V16H240"/><path class="tp t2" pathLength="1" d="M0.0 62.0 C6.7 61.5 26.7 60.7 40.0 59.0 C53.3 57.3 66.7 54.8 80.0 52.0 C93.3 49.2 106.7 45.7 120.0 42.0 C133.3 38.3 146.7 33.8 160.0 30.0 C173.3 26.2 186.7 22.0 200.0 19.0 C213.3 16.0 233.3 13.2 240.0 12.0" style="--d:2"/></svg></div>
+<p class="pv-t">Zátěžový test na bicyklovém ergometru s&nbsp;maskou nebo náustkem, kterým posuzujeme reakci kardiorespiračního systému na zátěž. Hodnotíme reakci tepové frekvence a&nbsp;krevního tlaku, subjektivní obtíže, změny na EKG a&nbsp;případný výskyt arytmií. Stanovíme celkovou výkonnost (VO<sub>2</sub>max) a&nbsp;doporučíme tréninkové tepové frekvence.</p>
+<dl class="fx"><div><dt>Jak dlouho</dt><dd>S&nbsp;přípravou 35 až 45&nbsp;minut, vlastní zátěž trvá do 12&nbsp;minut.</dd></div></dl><p class="exm"><a href="#tv-spiro">Podrobně v&nbsp;části Tělovýchovné lékařství</a></p>
+</div>
+</div>
+</article>
+<article class="xa1" data-e="5" id="cmz-x5">
+<div class="xa1-i">
+<div class="rc"><video class="mv" muted loop playsinline preload="none" poster="laborator-v.jpg" aria-label="Ruce sestry v rukavicích vkládají zkumavku s krví do stojánku"><source src="laborator.mp4" type="video/mp4"></video></div>
+<div class="pv-b r">
+<div class="pv-h"><div><span class="pv-k">Krevní testy</span><h3 class="pv-n">Laboratorní odběry</h3></div><svg class="trc" viewBox="0 0 240 72" aria-hidden="true"><rect class="tf" x="18" y="28" width="14" height="36" rx="7" style="--d:0"/><rect class="to" x="14" y="4" width="22" height="64" rx="11"/><rect class="tf t2" x="64" y="16" width="14" height="48" rx="7" style="--d:1"/><rect class="to" x="60" y="4" width="22" height="64" rx="11"/><rect class="tf" x="110" y="36" width="14" height="28" rx="7" style="--d:2"/><rect class="to" x="106" y="4" width="22" height="64" rx="11"/><rect class="tf" x="156" y="22" width="14" height="42" rx="7" style="--d:3"/><rect class="to" x="152" y="4" width="22" height="64" rx="11"/><rect class="tf" x="202" y="42" width="14" height="22" rx="7" style="--d:4"/><rect class="to" x="198" y="4" width="22" height="64" rx="11"/></svg></div>
+<p class="pv-t">Krevní testy metabolického zdraví podle doporučení lékaře.</p>
+
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="cmz-prubeh" class="sec" style="padding:0">
+<div class="fm pl">
+<video class="mv" muted loop playsinline preload="none" poster="plan-v.jpg" aria-label="Lékařka prochází s pacientkou výsledky na tabletu"><source src="plan.mp4" type="video/mp4"></video>
+<div class="fm-t"><h2 class="h1">Jak to probíhá</h2></div>
+<p class="fm-c">Ilustrační záběr vytvořený AI</p>
+</div>
+<ol class="sp">
+<li><span>Krok 1 ze 4</span><h3>Objednání</h3><p>Zavolejte nebo napište. Sestra si s&nbsp;vámi domluví první schůzku, na které provede požadovaná vyšetření.</p><a class="big" href="tel:+420558415353">558&nbsp;415&nbsp;353</a><a href="mailto:kvcentrum@nemfm.cz">kvcentrum@nemfm.cz</a></li>
+<li><span>Krok 2 ze 4</span><h3>První návštěva</h3><p>Při komplexním hodnocení obvykle během jedné návštěvy absolvujete nepřímou kalorimetrii, InBody a&nbsp;DEXA, případně i&nbsp;laboratorní odběry (využijeme toho, že jste nalačno). Na tuto návštěvu přineste vyplněný týdenní jídelníček.</p><a class="more" href="#cmz-stazeni">Jídelníček ke stažení</a></li>
+<li><span>Krok 3 ze 4</span><h3>Vyhodnocení</h3><p>Samostatně objednaná vyšetření (InBody, DEXA) s&nbsp;vámi zhodnotí nutriční terapeutka. Pokud vám stačí výsledek bez podrobnější konzultace, sestra vám jej vytiskne a&nbsp;vydá. Při požadavku na komplexní vyšetření (včetně kalorimetrie, DEXA, analýzy jídelníčku a&nbsp;laboratoře) s&nbsp;vámi výsledky testů probere odesílající lékař. Pokud jste se objednali sami, pak jeden z&nbsp;lékařů centra.</p></li>
+<li><span>Krok 4 ze 4, jen u&nbsp;delších programů</span><h3>Kontroly</h3><p>Kontroly nejsou součástí každého programu. Pokud si přejete delší vedení a&nbsp;následné kontroly při úpravě životního stylu, pozveme vás podle zvoleného programu na další návštěvy, například s&nbsp;kontrolním InBody a&nbsp;jídelníčkem.</p><div class="big">3, 6 a&nbsp;12</div><span>měsíců od vstupního vyšetření, podle zvoleného programu</span></li>
+</ol>
+<div class="cr">
+<div class="rc"><video class="mv" muted loop playsinline preload="none" poster="rehabilitace-v.jpg" aria-label="Pacientka dělá dřep u židle pod dohledem fyzioterapeuta"><source src="rehabilitace.mp4" type="video/mp4"></video><p class="fm-c">Ilustrační záběr vytvořený AI</p></div>
+<div class="cr-t">
+<h2 class="h3">Spolupracujeme s&nbsp;dalšími odbornostmi v&nbsp;rámci nemocnice.</h2>
+<div><h3>Fyzioterapeut</h3><p>Součástí programu je zpravidla pravidelné cvičení pod dohledem fyzioterapeuta. Doporučenou úroveň intenzity zátěže stanoví lékař na základě zátěžového testu. Program cvičení trvá většinou 3&nbsp;měsíce. <span class="ph">ověřit</span></p></div>
+<div><h3>Psycholog</h3><p>Součástí programu může být pohovor s&nbsp;psychologem z&nbsp;Beskydského centra duševního zdraví.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec w" id="cmz-programy" style="padding-top:0">
+<div class="sec-h">
+<h2 class="h2 rl"><span class="ln"><span>Programy a&nbsp;ceník</span></span></h2>
+<p class="lead r">Tři programy se liší tím, jak dlouho vás provázíme. Časová osa ukazuje, co vás v&nbsp;kterém měsíci čeká.</p>
+</div>
+<div class="tl">
+<div></div>
+<div class="tl-ax"><span style="--p:0">Vstup</span><span style="--p:0.25">3.&nbsp;měsíc</span><span style="--p:0.5">6.&nbsp;měsíc</span><span style="--p:1">12.&nbsp;měsíc</span></div>
+<div class="tl-i"><div class="nm">Start</div><div class="sb">Komplexní diagnostika, jednorázově</div><div class="ds">Analýza složení těla, metabolismu, síly a&nbsp;zdatnosti. Individuální výživový a&nbsp;pohybový plán.</div><div class="pr">2&nbsp;500&nbsp;Kč</div></div>
+<div class="tl-t" style="--len:0"><span class="tl-g" style="--p:0"></span><span class="tl-g" style="--p:0.25"></span><span class="tl-g" style="--p:0.5"></span><span class="tl-g" style="--p:1"></span><span class="tl-l"></span><span class="tl-n" style="--p:0"><span class="tl-c"><span class="dia">Vstupní diagnostika</span><span class="vis">Lékař + InBody</span></span></span></div>
+<div class="tl-i"><div class="nm">Balance</div><div class="sb">Půlroční program</div><div class="ds">Totéž co Start a&nbsp;navíc kontrola pokroku každé 3&nbsp;měsíce.</div><div class="pr">3&nbsp;500&nbsp;Kč</div></div>
+<div class="tl-t" style="--len:0.5"><span class="tl-g" style="--p:0"></span><span class="tl-g" style="--p:0.25"></span><span class="tl-g" style="--p:0.5"></span><span class="tl-g" style="--p:1"></span><span class="tl-l"></span><span class="tl-n" style="--p:0"><span class="tl-c"><span class="dia">Vstupní diagnostika</span><span class="vis">Lékař + InBody</span></span></span><span class="tl-n" style="--p:0.25"><span class="tl-c"><span class="vis">Lékař + InBody</span></span></span><span class="tl-n" style="--p:0.5"><span class="tl-c"><span class="vis">Lékař + InBody</span></span></span></div>
+<div class="tl-i"><div class="nm">Transform</div><div class="sb">Roční program redukce hmotnosti</div><div class="ds">Komplexní roční program redukce hmotnosti a&nbsp;dlouhodobé změny životního stylu.</div><div class="pr">4&nbsp;500&nbsp;Kč</div></div>
+<div class="tl-t" style="--len:1"><span class="tl-g" style="--p:0"></span><span class="tl-g" style="--p:0.25"></span><span class="tl-g" style="--p:0.5"></span><span class="tl-g" style="--p:1"></span><span class="tl-l"></span><span class="tl-n" style="--p:0"><span class="tl-c"><span class="dia">Vstupní diagnostika</span><span class="vis">Lékař + InBody</span></span></span><span class="tl-n" style="--p:0.25"><span class="tl-c"><span class="vis">Lékař + InBody</span></span></span><span class="tl-n" style="--p:0.5"><span class="tl-c"><span class="vis">Lékař + InBody</span></span></span><span class="tl-n" style="--p:1"><span class="tl-c"><span class="dia">DEXA + kalorimetrie</span><span class="vis">Lékař + InBody</span></span></span></div>
+</div>
+<div class="pm">
+<div class="pmi">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="d" style="font-size:32px;font-weight:700;line-height:1">Start</span><span class="d" style="font-size:24px;font-weight:600;white-space:nowrap">2&nbsp;500&nbsp;Kč</span></div>
+<div style="margin-top:6px;font-size:15px;font-weight:600">Komplexní diagnostika, jednorázově</div>
+<div style="margin-top:6px;font-size:15px;line-height:1.55;color:var(--muted)">Analýza složení těla, metabolismu, síly a&nbsp;zdatnosti. Individuální výživový a&nbsp;pohybový plán.</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">Vstup</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="dia">Vstupní diagnostika</span><span class="vis">Lékař + InBody</span></span></div></div>
+</div>
+<div class="pmi">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="d" style="font-size:32px;font-weight:700;line-height:1">Balance</span><span class="d" style="font-size:24px;font-weight:600;white-space:nowrap">3&nbsp;500&nbsp;Kč</span></div>
+<div style="margin-top:6px;font-size:15px;font-weight:600">Půlroční program</div>
+<div style="margin-top:6px;font-size:15px;line-height:1.55;color:var(--muted)">Totéž co Start a&nbsp;navíc kontrola pokroku každé 3&nbsp;měsíce.</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">Vstup</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="dia">Vstupní diagnostika</span><span class="vis">Lékař + InBody</span></span></div><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">3.&nbsp;měsíc</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="vis">Lékař + InBody</span></span></div><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">6.&nbsp;měsíc</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="vis">Lékař + InBody</span></span></div></div>
+</div>
+<div class="pmi">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="d" style="font-size:32px;font-weight:700;line-height:1">Transform</span><span class="d" style="font-size:24px;font-weight:600;white-space:nowrap">4&nbsp;500&nbsp;Kč</span></div>
+<div style="margin-top:6px;font-size:15px;font-weight:600">Roční program redukce hmotnosti</div>
+<div style="margin-top:6px;font-size:15px;line-height:1.55;color:var(--muted)">Komplexní roční program redukce hmotnosti a&nbsp;dlouhodobé změny životního stylu.</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">Vstup</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="dia">Vstupní diagnostika</span><span class="vis">Lékař + InBody</span></span></div><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">3.&nbsp;měsíc</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="vis">Lékař + InBody</span></span></div><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">6.&nbsp;měsíc</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="vis">Lékař + InBody</span></span></div><div style="display:flex;gap:12px;align-items:baseline"><span class="m" style="flex:none;width:84px;font-size:13px;color:var(--muted)">12.&nbsp;měsíc</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="dia">DEXA + kalorimetrie</span><span class="vis">Lékař + InBody</span></span></div></div>
+</div>
+</div>
+<p class="note">Vstupní diagnostika zahrnuje nepřímou kalorimetrii, DEXA, handgrip, laboratoř a&nbsp;spiroergometrii a&nbsp;hradí ji zdravotní pojišťovna. Pacient hradí hodnocení lékařem a&nbsp;InBody. DEXA hradí pojišťovna jednou ročně, kontrolní vyšetření dříve než za rok hradí pacient.</p>
+<h3 class="h3" style="margin-top:clamp(56px,7vw,96px);font-size:clamp(28px,3.4vw,48px);font-weight:700">Samostatná vyšetření</h3>
+<div class="prc">
+<div class="r">
+<h4 class="h3" style="margin:0 0 14px">InBody</h4>
+<div class="prr"><span>Bez konzultace, výtisk výsledků <span style="color:var(--muted)">15&nbsp;min</span></span><span class="p">300&nbsp;Kč</span></div>
+<div class="prr"><span>S&nbsp;konzultací nutriční terapeutky <span style="color:var(--muted)">30&nbsp;min</span></span><span class="p">500&nbsp;Kč</span></div>
+</div>
+<div class="r" style="--i:1">
+<h4 class="h3" style="margin:0 0 14px">DEXA</h4>
+<div class="prr"><span>Bez konzultace, výtisk zprávy <span style="color:var(--muted)">15&nbsp;min</span></span><span class="p">1&nbsp;000&nbsp;Kč</span></div>
+<div class="prr"><span>S&nbsp;konzultací nutriční terapeutky nebo lékaře <span style="color:var(--muted)">30&nbsp;min</span></span><span class="p">1&nbsp;200&nbsp;Kč</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec w" id="cmz-tym" style="padding-top:0">
+<h2 class="h2 rl"><span class="ln"><span>Náš tým</span></span></h2>
+<div class="rows">
+<div class="row r"><div>Vedoucí lékaři</div><div class="ppl"><div><b>MUDr. Ing. Kamil Zeman, Ph.D.</b><small><a href="tel:+420558415306">558&nbsp;415&nbsp;306</a>, <a href="mailto:zeman@nemfm.cz">zeman@nemfm.cz</a></small></div><div><b>MUDr. Aneta Mališová</b><small><a href="mailto:liberdovaa@nemfm.cz">liberdovaa@nemfm.cz</a></small></div></div></div>
+<div class="row r"><div>Lékaři</div><div class="ppl"><div><b>MUDr. Martin Baršovský</b></div><div><b>MUDr. Renáta Hluchníková</b></div><div><b>MUDr. Ludmila Pohludková</b></div><div><b>MUDr. Drahoslav Hreňo</b></div></div></div>
+<div class="row r"><div>Sestry</div><div class="ppl"><div><b>Iveta Zikešová</b><small><a href="tel:+420558415364">558&nbsp;415&nbsp;364</a>, <a href="mailto:zikesova@nemfm.cz">zikesova@nemfm.cz</a></small></div><div><b>Lenka Kaňová <span class="ph">ověřit jméno</span></b></div></div></div>
+<div class="row r"><div>Nutriční terapeutka</div><div class="ppl"><div><b>Mgr. Renata Dlouhá</b><small>Středa a&nbsp;pátek 8:00 až 12:00 <span class="ph">ověřit</span></small></div></div></div>
+<div class="row r"><div>Rehabilitace</div><div class="ppl"><div><b>Budova A, suterén (2.&nbsp;PP) <span class="ph">ověřit místo i&nbsp;telefon</span></b><small><a href="tel:+420558415545">558&nbsp;415&nbsp;545</a>, <a href="mailto:rehabilitace@nemfm.cz">rehabilitace@nemfm.cz</a><br>Pondělí až pátek 6:30 až 14:30</small></div></div></div>
+<div class="row r"><div>Psycholog</div><div class="ppl"><div><b>Beskydské centrum duševního zdraví</b></div></div></div>
+</div>
+</section>
+
+<section class="sec w" id="cmz-stazeni" style="padding-top:0">
+<h2 class="h2 rl"><span class="ln"><span>Ke stažení</span></span></h2>
+<div class="cols">
+<div class="r">
+<h3 class="h3">Dokumenty</h3>
+<div class="dlr"><span><strong style="font-weight:600">Jídelníček</strong>, záznam jídla na 7 dní</span><span class="ph">PDF doplnit</span></div>
+<div class="dlr"><span><strong style="font-weight:600">Informace pro ambulance</strong>, leták A4</span><a href="https://www.nemfm.cz/userdata/pracoviste/9/informace_pro_ambulance_centrum_metabolickeho_zdravi_a4.pdf" target="_blank" rel="noopener">PDF na webu nemocnice</a></div>
+</div>
+<div class="r" style="--i:1">
+<h3 class="h3">Doporučené články</h3>
+<div class="dlr"><span class="ph">název článku a&nbsp;odkaz doplnit</span></div>
+<div class="dlr"><span class="ph">název článku a&nbsp;odkaz doplnit</span></div>
+<div class="dlr"><span class="ph">název článku a&nbsp;odkaz doplnit</span></div>
+</div>
+</div>
+</section>
+<div class="end-s" id="cmz-kontakt" aria-hidden="true"></div>
+
+</main>
+
+<section class="kon" id="cmz-kon">
+<canvas class="field" data-field data-dark data-red="top" aria-hidden="true"></canvas>
+<div class="w kon-in">
+<div class="kon-l">Objednání, telefon se záznamníkem</div>
+<a class="kon-tel" href="tel:+420558415353" aria-label="558 415 353"><span aria-hidden="true" style="display:inline-flex"><span style="--i:0">5</span><span style="--i:1">5</span><span style="--i:2">8</span><span class="sp"></span><span style="--i:3">4</span><span style="--i:4">1</span><span style="--i:5">5</span><span class="sp"></span><span style="--i:6">3</span><span style="--i:7">5</span><span style="--i:8">3</span></span></a>
+<div class="kon-x"><a href="mailto:kvcentrum@nemfm.cz">kvcentrum@nemfm.cz</a></div>
+<div class="kon-g">
+<div><div class="kon-l">Ordinační hodiny</div><p>Pro objednané pacienty.<br><span class="phd">dny a&nbsp;časy doplnit</span></p></div>
+<div><div class="kon-l">Kde nás najdete</div><p>Budova D, vstup z&nbsp;D, 4.&nbsp;NP<br>El. Krásnohorské 321, 738 01 Frýdek-Místek</p></div>
+</div>
+<div class="kon-f"><span>Centrum metabolického zdraví, Moravskoslezská nemocnice Frýdek-Místek</span><span>Pracovní návrh webu, neoficiální. Ilustrační fotografie, videa a&nbsp;kresby vznikly s&nbsp;pomocí AI.</span></div>
+</div>
+</section>
+</div>
+
+<!-- ============ Tělovýchovné lékařství ============ -->
+<div class="world" data-w="tv" id="tv">
+<main class="main">
+
+<section class="fm hx">
+<video class="mv" muted loop playsinline preload="none" poster="beh-v.jpg" aria-label="Sportovec s dýchací maskou a elektrodami EKG běží na běhátku"><source src="beh.mp4" type="video/mp4"></video>
+<div class="hx-in">
+<h1 class="h1"><span class="ln"><span>Jak tělo zvládá</span></span> <span class="ln" style="--l:1"><span>zátěž.</span></span></h1>
+<p class="lead">Vyšetřujeme výkonnostní, vrcholové i&nbsp;rekreační sportovce, od dětí až po seniory.</p>
+<div class="cta"><a class="btn mag" href="#tv-kontakt">Objednat se <span class="ar" aria-hidden="true">→</span></a><a class="lnk" href="#tv-cenik">Ceník</a></div>
+</div>
+<p class="fm-c">Ilustrační záběr vytvořený AI</p>
+</section>
+
+<section class="sec w" id="tv-vysetreni">
+<div class="sec-h">
+<h2 class="h2 rl"><span class="ln"><span>Prováděná vyšetření</span></span></h2>
+<p class="lead r">Rozsah vyšetření se řídí požadavkem sportovního oddílu nebo přáním sportovce.</p>
+</div>
+<div class="vg">
+<div class="vl">
+<div class="vl-r r"><h3>Klidové EKG</h3><p>U&nbsp;menších dětí, přibližně do výšky 135&nbsp;cm.</p></div>
+<div class="vl-r r" style="--i:1"><h3>Ergometrie</h3><span class="vl-k">Bicykl nebo běhátko</span><p>Hodnotíme EKG při zátěži (vyloučení arytmií a&nbsp;ischemických změn) a&nbsp;reakci krevního tlaku.</p><a class="more" href="#tv-ergo">Jak vyšetření probíhá</a></div>
+<div class="vl-r r" style="--i:2"><h3>Spiroergometrie</h3><span class="vl-k">Bicykl nebo běhátko</span><p>Navíc hodnotíme výměnu dýchacích plynů, zejména VO<sub>2</sub>peak/max a&nbsp;anaerobní práh.</p><a class="more" href="#tv-spiro">Jak vyšetření probíhá</a></div>
+</div>
+<figure class="vg-f r" style="--i:1">
+<div class="rc"><img src="behatko-siroke.jpg" alt="Ovládací panel běhátka Rodby ve vyšetřovně" width="1280" height="800" loading="lazy"></div>
+<figcaption class="cap">Běhátko Rodby v&nbsp;naší vyšetřovně</figcaption>
+</figure>
+</div>
+<p class="vnote r">Provádíme také vyšetření k&nbsp;vystavení potvrzení, které se přikládá k&nbsp;žádosti o&nbsp;přijetí ke studiu na střední nebo vysoké škole zaměřené na sport a&nbsp;tělesnou výchovu.</p>
+
+</section>
+<div class="fm band"><video class="mv" muted loop playsinline preload="none" poster="spiroergometrie-v.jpg" aria-label="Lékař u monitorů sleduje sportovce s dýchací maskou na běhátku" style="object-position:50% 20%"><source src="spiroergometrie.mp4" type="video/mp4"></video><p class="fm-c">Ilustrační záběr vytvořený AI</p></div>
+<section class="w" style="padding-bottom:clamp(72px,10vw,150px)">
+<article class="xd" id="tv-ergo">
+<div class="xd-g">
+<div>
+<h3 class="xd-h rl"><span class="ln"><span>Ergometrie</span></span></h3>
+<p class="lead r">Funkční zátěžové vyšetření, při kterém sledujeme reakci kardiovaskulárního systému na postupně se zvyšující fyzickou zátěž.</p>
+<p class="xd-p r">Cílem je posoudit toleranci fyzické zátěže, ischemickou odpověď myokardu, výskyt arytmií a&nbsp;hemodynamickou reakci.</p>
+</div>
+<figure class="hrw">
+<svg class="hr" viewBox="0 0 720 262" role="img" aria-label="Ilustrační graf: tepová frekvence stoupá s rostoucí zátěží a po skončení testu klesá">
+<line class="dv" x1="150" x2="150" y1="20" y2="250"/><line class="dv" x1="540" x2="540" y1="20" y2="250"/>
+<rect class="ld" x="153.0" y="216.0" width="49.7" height="34.0" rx="5" style="--d:0"/><rect class="ld" x="208.7" y="195.0" width="49.7" height="55.0" rx="5" style="--d:1"/><rect class="ld" x="264.4" y="174.0" width="49.7" height="76.0" rx="5" style="--d:2"/><rect class="ld" x="320.1" y="153.0" width="49.7" height="97.0" rx="5" style="--d:3"/><rect class="ld" x="375.9" y="132.0" width="49.7" height="118.0" rx="5" style="--d:4"/><rect class="ld" x="431.6" y="111.0" width="49.7" height="139.0" rx="5" style="--d:5"/><rect class="ld" x="487.3" y="90.0" width="49.7" height="160.0" rx="5" style="--d:6"/>
+<line class="ax" x1="40" x2="700" y1="250" y2="250"/>
+<path class="cv" pathLength="1" d="M40.0 206.0 C49.2 205.8 76.7 205.5 95.0 205.0 C113.3 204.5 131.5 207.9 150.0 203.0 C168.5 198.1 187.1 183.9 205.7 175.6 C224.3 167.4 242.9 160.7 261.4 153.7 C280.0 146.7 298.6 140.0 317.1 133.4 C335.7 126.8 354.3 120.4 372.9 114.1 C391.4 107.8 410.0 101.7 428.6 95.6 C447.1 89.5 465.7 83.5 484.3 77.6 C502.9 71.6 530.7 62.9 540.0 60.0 L540.0 60.0 C542.7 63.5 550.7 74.7 556.0 80.9 C561.3 87.1 566.7 92.3 572.0 97.1 C577.3 101.9 582.7 105.9 588.0 109.6 C593.3 113.3 598.7 116.4 604.0 119.2 C609.3 122.1 614.7 124.5 620.0 126.7 C625.3 128.9 630.7 130.7 636.0 132.4 C641.3 134.1 646.7 135.6 652.0 136.9 C657.3 138.2 662.7 139.3 668.0 140.3 C673.3 141.3 678.7 142.2 684.0 143.0 C689.3 143.8 697.3 144.7 700.0 145.0"/>
+<circle class="pk" cx="540" cy="60" r="7"/>
+</svg>
+<div class="m" style="display:grid;grid-template-columns:110fr 390fr 160fr;margin:6px 2.8% 0 5.55%;font-size:13px;color:var(--muted)"><span>Klid</span><span>Zátěž</span><span>Zotavení</span></div>
+<figcaption class="hr-leg"><span><i></i>Zátěž</span><span><i class="l"></i>Tepová frekvence</span><span>Ilustrační průběh zátěžového testu</span></figcaption>
+</figure>
+</div>
+<div class="xd-w">
+<div class="xd-wl">Co sledujeme</div>
+<dl class="p5">
+<div class="r"><dt>EKG</dt><dd>srdeční frekvence, rytmus, změny úseku ST-T</dd></div>
+<div class="r" style="--i:1"><dt>Krevní tlak</dt><dd>klidový, při zátěži a&nbsp;po ní</dd></div>
+<div class="r" style="--i:2"><dt>Příznaky</dt><dd>dušnost, bolest na hrudi, únava, závratě</dd></div>
+<div class="r" style="--i:3"><dt>Výkon</dt><dd>ve W, W/kg a&nbsp;METs</dd></div>
+<div class="r" style="--i:4"><dt>TF<sub>max</sub></dt><dd>maximální tepová frekvence, chronotropní reakce, % predikovaného maxima</dd></div>
+</dl>
+</div>
+</article>
+
+<article class="xd" id="tv-spiro">
+<h3 class="xd-h rl"><span class="ln"><span>Spiroergometrie</span></span></h3>
+<div class="xd-g2">
+<p class="lead r">Komplexní funkční vyšetření, které hodnotí reakci kardiovaskulárního, respiračního a&nbsp;svalového systému na fyzickou zátěž. Patří k&nbsp;nejpřesnějším metodám hodnocení tělesné výkonnosti a&nbsp;funkční kapacity organismu.</p>
+<div class="xd-pr r" style="--i:1">
+<p>Šlapete na bicyklovém ergometru nebo běžíte na běhátku a&nbsp;zátěž se postupně zvyšuje. Přístroj pomocí masky průběžně analyzuje vdechované a&nbsp;vydechované plyny. Současně sledujeme EKG, srdeční frekvenci, krevní tlak a&nbsp;saturaci kyslíkem.</p>
+<p>Zátěž se zvyšuje až do subjektivního maxima nebo do chvíle, kdy nastane důvod test ukončit.</p>
+</div>
+</div>
+<div class="xd-w">
+<div class="xd-wl">Co sledujeme</div>
+<dl class="p5">
+<div class="r"><dt>VO<sub>2</sub></dt><dd>spotřeba kyslíku</dd></div>
+<div class="r" style="--i:1"><dt>VCO<sub>2</sub></dt><dd>produkce oxidu uhličitého</dd></div>
+<div class="r" style="--i:2"><dt>VE</dt><dd>minutová ventilace</dd></div>
+<div class="r" style="--i:3"><dt>Dech</dt><dd>dechová frekvence a&nbsp;dechový objem</dd></div>
+<div class="r" style="--i:4"><dt>Srdce</dt><dd>srdeční frekvence a&nbsp;EKG</dd></div>
+</dl>
+</div>
+<div class="vtw">
+<h4 class="vt-h rl"><span class="ln"><span>Ventilační prahy</span></span></h4>
+<p class="vt-i r">Analýzou výměny O<sub>2</sub> a&nbsp;CO<sub>2</sub> stanovíme dva ventilační prahy.</p>
+<div class="vt-g">
+<figure class="hrw">
+<div class="vt">
+<svg class="hr" viewBox="0 0 720 262" role="img" aria-label="Ilustrační schéma: minutová ventilace roste se zátěží, na prvním a na druhém ventilačním prahu se její růst zrychlí">
+<rect class="vb" x="296" y="14" width="180" height="232" style="--d:0"/><rect class="vb b2" x="476" y="14" width="188" height="232" style="--d:1"/>
+<line class="dv" x1="296" x2="296" y1="14" y2="246"/><line class="dv" x1="476" x2="476" y1="14" y2="246"/>
+<line class="ax" x1="56" x2="664" y1="246" y2="246"/>
+<path class="vc" pathLength="1" d="M56.0 226.0 C64.0 224.9 88.0 221.5 104.0 219.2 C120.0 216.9 136.0 214.7 152.0 212.4 C168.0 210.1 184.0 207.9 200.0 205.6 C216.0 203.3 232.0 201.1 248.0 198.8 C264.0 196.5 280.5 195.4 296.0 192.0 C311.5 188.6 326.0 183.0 341.0 178.5 C356.0 174.0 371.0 169.5 386.0 165.0 C401.0 160.5 416.0 156.0 431.0 151.5 C446.0 147.0 460.7 144.6 476.0 138.0 C491.3 131.4 507.3 120.7 523.0 112.0 C538.7 103.3 554.3 94.7 570.0 86.0 C585.7 77.3 601.3 68.7 617.0 60.0 C632.7 51.3 656.2 38.3 664.0 34.0"/>
+<circle class="vd" cx="296" cy="192" r="7" style="--d:0"/><circle class="vd" cx="476" cy="138" r="7" style="--d:1"/>
+</svg>
+<span class="vt-m" style="--x:296">VT1</span><span class="vt-m" style="--x:476">VT2</span>
+</div>
+<div class="vt-z"><span>nižší intenzita</span><span>vysoká intenzita</span><span>velmi vysoká intenzita</span></div>
+<figcaption class="hr-leg"><span><i class="l b"></i>Minutová ventilace (VE)</span><span><i class="d"></i>Ventilační práh</span><span>Ilustrační schéma, zátěž roste zleva doprava</span></figcaption>
+</figure>
+<div class="th2">
+<div class="r"><h5><b>VT1</b>AT, první ventilační práh</h5><p>Organismus při rostoucí zátěži začíná výrazněji zvyšovat ventilaci. Objevuje se první vzestup laktátu, který je však zatím dobře metabolicky kompenzován. Zátěž je stále aerobní.</p></div>
+<div class="r" style="--i:1"><h5><b>VT2</b>RCP, druhý ventilační práh neboli anaerobní práh</h5><p>Dochází k&nbsp;výraznější akumulaci laktátu a&nbsp;rozvoji metabolické acidózy. Produkce CO<sub>2</sub> se zvyšuje v&nbsp;důsledku pufrování kyseliny mléčné bikarbonátem. Jde o&nbsp;hranici mezi vysokou a&nbsp;velmi vysokou intenzitou zátěže.</p></div>
+</div>
+</div>
+<p class="pay r"><svg class="wv" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 10C8 1 13 1 18 8s11 7 16 0 8-5 12-2"/></svg><span>Pomocí ventilačních prahů můžeme efektivně nastavit tréninky.</span></p>
+</div>
+</article>
+</section>
+
+<section class="sec w" id="tv-cenik" style="padding-top:0">
+<h2 class="h2 rl"><span class="ln"><span>Ceník</span></span></h2>
+<div class="prc">
+<div class="r">
+<h3 class="h3" style="margin:0 0 14px">Komplexní vyšetření tělovýchovným lékařem</h3>
+<div class="prr"><span>S&nbsp;klidovým EKG</span><span class="p">800&nbsp;Kč</span></div>
+<div class="prr"><span>S&nbsp;EKG na bicyklu (ergometrie)</span><span class="p">1&nbsp;100&nbsp;Kč</span></div>
+<div class="prr"><span>S&nbsp;EKG na běhátku (ergometrie)</span><span class="p">1&nbsp;200&nbsp;Kč</span></div>
+<div class="prr"><span>Se spiroergometrií a&nbsp;EKG na bicyklu</span><span class="p">1&nbsp;500&nbsp;Kč</span></div>
+<div class="prr"><span>Se spiroergometrií a&nbsp;EKG na běhátku</span><span class="p">1&nbsp;600&nbsp;Kč</span></div>
+</div>
+<div class="r" style="--i:1">
+<h3 class="h3" style="margin:0 0 14px">Další úkony</h3>
+<div class="prr"><span>Vystavení lékařského posudku k&nbsp;výsledkům vyšetření pro sportovní činnost</span><span class="p">100&nbsp;Kč</span></div>
+<div class="prr"><span>Základní laboratorní vyšetření pro sportovce</span><span class="p">230&nbsp;Kč</span></div>
+<div class="prr"><span>Stanovení laktátové křivky</span><span class="p">400&nbsp;Kč</span></div>
+<div class="prr"><span>Echografické vyšetření srdce pro sportovce</span><span class="p">460&nbsp;Kč</span></div>
+<div class="prr"><span>Posudkové vyšetření o&nbsp;zdravotní způsobilosti pro motoristické sporty (automobilové)</span><span class="p">900&nbsp;Kč</span></div>
+</div>
+</div>
+<p class="note">Ceny včetně DPH podle <a href="https://www.nemfm.cz/pacienti-a-navstevy/cenik-vykonu-a-sluzeb/interni-oddeleni/" target="_blank" rel="noopener">ceníku výkonů a&nbsp;služeb nemocnice</a>. <span class="ph w">ověřit podle ceníku na funkční vyšetřovně</span></p>
+</section>
+
+<section class="sec w" id="tv-priprava" style="padding-top:0">
+<h2 class="h2 rl"><span class="ln"><span>Jak se připravit</span></span></h2>
+<div class="pp">
+<div class="r"><h3>Výpis od praktického lékaře</h3><p>Pokud u&nbsp;nás budete vyšetřeni poprvé, potřebujeme výpis ze zdravotní dokumentace od praktického lékaře. Při kontrolním vyšetření už potřeba není.</p></div>
+<div class="r" style="--i:1"><h3>Dotazník sportovce</h3><p>Pokud vás vyšetření čeká poprvé, vyplníte dotazník sportovce k&nbsp;riziku náhlé srdeční smrti podle Lausannského protokolu. Popíšete v&nbsp;něm případné obtíže během zátěže nebo po ní a&nbsp;onemocnění v&nbsp;rodině (rodinnou zátěž). Dotazník můžete vyplnit předem a&nbsp;přinést vytištěný, nebo jej vyplníte v&nbsp;čekárně.</p><a class="more" href="#tv-stazeni">Dotazník ke stažení</a></div>
+<div class="r" style="--i:2"><h3>Co s&nbsp;sebou</h3><p>Sportovní oblečení (kraťasy, tenisky), pití, případně ručník.</p></div>
+<div class="r" style="--i:3"><h3>Platba</h3><p>V&nbsp;hotovosti nebo kartou.</p></div>
+</div>
+</section>
+
+<section class="sec w" id="tv-tym" style="padding-top:0">
+<h2 class="h2 rl"><span class="ln"><span>Náš tým</span></span></h2>
+<div class="rows">
+<div class="row r"><div>Lékaři</div><div class="ppl"><div><b>MUDr. Drahoslav Hreňo</b></div><div><b>MUDr. Aneta Mališová</b></div><div><b>MUDr. Ludmila Pohludková</b></div><div><b>MUDr. Renáta Hluchníková</b></div></div></div>
+<div class="row r"><div>Koordinátor</div><div class="ppl"><div><b>Jiří Strnadel</b></div></div></div>
+</div>
+</section>
+
+<section class="sec w" id="tv-stazeni" style="padding-top:0">
+<h2 class="h2 rl"><span class="ln"><span>Ke stažení</span></span></h2>
+<div class="cols">
+<div class="r">
+<h3 class="h3">Dokumenty</h3>
+<div class="dlr"><span><strong style="font-weight:600">Dotazník sportovce</strong>, riziko náhlé srdeční smrti podle Lausannského protokolu</span><span class="ph">PDF doplnit</span></div>
+<div class="dlr"><span class="ph">další dokument doplnit</span></div>
+</div>
+<div class="r" style="--i:1">
+<h3 class="h3">Doporučené články</h3>
+<div class="dlr"><span class="ph">název článku a&nbsp;odkaz doplnit</span></div>
+<div class="dlr"><span class="ph">název článku a&nbsp;odkaz doplnit</span></div>
+</div>
+</div>
+</section>
+<div class="end-s" id="tv-kontakt" aria-hidden="true"></div>
+
+</main>
+
+<section class="kon" id="tv-kon">
+<canvas class="field" data-field data-dark data-red="top" aria-hidden="true"></canvas>
+<div class="w kon-in">
+<div class="kon-l">Objednání</div>
+<a class="kon-tel" href="tel:+420739542976" aria-label="739 542 976"><span aria-hidden="true" style="display:inline-flex"><span style="--i:0">7</span><span style="--i:1">3</span><span style="--i:2">9</span><span class="sp"></span><span style="--i:3">5</span><span style="--i:4">4</span><span style="--i:5">2</span><span class="sp"></span><span style="--i:6">9</span><span style="--i:7">7</span><span style="--i:8">6</span></span></a>
+<div class="kon-x"><a href="tel:+420558415355">558&nbsp;415&nbsp;355</a><a href="mailto:sportovnimedicina@nemfm.cz">sportovnimedicina@nemfm.cz</a></div>
+<div class="kon-g">
+<div><div class="kon-l">Ordinační hodiny</div><p>Pondělí, úterý, čtvrtek<br>Pro objednané.</p></div>
+<div><div class="kon-l">Kde nás najdete</div><p>Budova D, vstup z&nbsp;D, 4.&nbsp;NP<br>El. Krásnohorské 321, 738 01 Frýdek-Místek</p></div>
+</div>
+<div class="kon-f"><span>Tělovýchovné lékařství, ambulance sportovní medicíny, Moravskoslezská nemocnice Frýdek-Místek</span><span>Pracovní návrh webu, neoficiální. Ilustrační videa a&nbsp;obrázky vznikly s&nbsp;pomocí AI.</span></div>
+</div>
+</section>
+</div>
+<script>
+(function(){
+'use strict';
+var D=document,H=D.documentElement;
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var canHover=window.matchMedia('(hover: hover)').matches;
+H.classList.add('js');
+var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>',PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
+function goEx(i){var a=D.getElementById('cmz-x'+i);if(a)a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+function $$(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s));}
+
+var nav=D.getElementById('nav'),sw=D.querySelector('.sw');
+/* the switch thumb sits under the active label, whatever the two names measure */
+function thumb(){
+  if(!sw)return;
+  var a=sw.querySelector('a[data-go="'+H.getAttribute('data-world')+'"]');
+  if(!a||!a.offsetWidth)return;
+  sw.style.setProperty('--tx',a.offsetLeft+'px');sw.style.setProperty('--tw',a.offsetWidth+'px');
+  sw.classList.add('rdy');
+}
+
+/* two worlds: sports medicine / metabolic health */
+function worldOf(h){return h.indexOf('tv')===0?'tv':'cmz';}
+function setWorld(w,animate,done){
+  if(H.getAttribute('data-world')===w){if(done)done();return;}
+  function swap(){H.setAttribute('data-world',w);thumb();window.scrollTo({top:0,left:0,behavior:'instant'});fitSoon();}
+  if(animate&&D.startViewTransition&&!reduce){
+    var vt=D.startViewTransition(swap);
+    vt.finished.then(function(){if(done)done();},function(){if(done)done();});
+  }else{swap();if(done)done();}
+}
+function route(animate){
+  var h=(location.hash||'').replace('#','');
+  var el=h.indexOf('-')>0?D.getElementById(h):null;
+  setWorld(worldOf(h),animate,function(){if(el&&animate!==null)el.scrollIntoView();});
+}
+window.addEventListener('hashchange',function(){
+  var h=(location.hash||'').replace('#','');
+  if(worldOf(h)!==H.getAttribute('data-world'))route(true);
+});
+route(false);
+
+/* pinned pieces pin only while they fit the window under the bar; otherwise they flow like normal content */
+var fitRaf=0;
+function fit(){
+  var vh=window.innerHeight,nh=nav?nav.offsetHeight:68;
+  H.style.setProperty('--nh',nh+'px');
+  thumb();
+  $$('.kon').forEach(function(k){
+    var inn=k.querySelector('.kon-in'),pad=inn?parseFloat(getComputedStyle(inn).paddingTop)||0:0;
+    k.classList.toggle('flat',k.offsetHeight-pad>vh-80);
+  });
+}
+function fitSoon(){cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fit);}
+fit();
+window.addEventListener('resize',fitSoon);
+window.addEventListener('load',fit);
+if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);
+if('ResizeObserver' in window&&nav)new ResizeObserver(fitSoon).observe(nav);
+
+/* sections fold into a menu on narrower windows */
+(function(){
+  var b=D.querySelector('.mn');if(!b)return;
+  function set(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(){set(!nav.classList.contains('open'));});
+  D.addEventListener('click',function(e){if(!b.contains(e.target))set(false);});
+  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);b.focus();}});
+})();
+
+if('IntersectionObserver' in window){
+  /* entrances: content rests visible; an element only animates when it scrolls in from below */
+  var first=true;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      io.unobserve(e.target);
+      if(first||e.boundingClientRect.top<window.innerHeight*0.72)return;
+      e.target.classList.add('in');
+    });
+    first=false;
+  },{threshold:0});
+  $$('.r,.rl,.rci,.tl,.hrw').forEach(function(el){io.observe(el);});
+
+  /* scrollspy for the section links */
+  var links={};
+  $$('.anc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var a=links[e.target.id];
+      if(!a||!e.isIntersecting)return;
+      $$('a.on',a.parentNode).forEach(function(x){x.classList.remove('on');});
+      a.classList.add('on');
+      if(a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:reduce?'auto':'smooth'});
+    });
+  },{rootMargin:'-42% 0px -54% 0px'});
+  $$('.main section[id]').forEach(function(s){if(links[s.id])spy.observe(s);});
+
+  /* the contact block sits pinned under the page, so a marker at the end of the page tells when it shows */
+  $$('.end-s').forEach(function(s){
+    var kon=s.closest('.world').querySelector('.kon'),a=links[s.id],tel=kon.querySelector('.kon-tel'),cv=kon.querySelector('canvas'),prev=null,shown=false;
+    new IntersectionObserver(function(es){
+      var e=es[0],now=e.isIntersecting||e.boundingClientRect.top<0;
+      if(now===shown)return;shown=now;
+      if(now){
+        if(tel&&!tel.classList.contains('in')&&e.boundingClientRect.top>window.innerHeight*.5)tel.classList.add('in');
+        if(cv&&cv._field)cv._field.start();
+      }else if(cv&&cv._field)cv._field.stop();
+    },{threshold:0}).observe(s);
+    new IntersectionObserver(function(es){
+      var e=es[0],past=e.isIntersecting||e.boundingClientRect.top<0;
+      if(!a)return;
+      if(past){prev=a.parentNode.querySelector('a.on');if(prev&&prev!==a)prev.classList.remove('on');a.classList.add('on');}
+      else if(a.classList.contains('on')){a.classList.remove('on');if(prev&&prev!==a)prev.classList.add('on');}
+    },{rootMargin:'0px 0px -45% 0px',threshold:0}).observe(s);
+  });
+
+}
+
+/* exams: the film follows the text that is being read */
+(function(){
+  var st=D.querySelector('.xs');if(!st)return;
+  var vs=$$('video',st),bs=$$('[data-p]',st),as=$$('.xa1'),cur=0,seen=false,held=reduce,btn=D.createElement('button');
+  btn.type='button';btn.className='mv-b';st.appendChild(btn);
+  function sync(){
+    btn.setAttribute('aria-label',held?'Spustit video':'Zastavit video');btn.innerHTML=held?PLAY:PAUSE;
+    vs.forEach(function(v,i){v.muted=true;if(i===cur&&seen&&!held){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});
+  }
+  function set(i){cur=i;vs.forEach(function(v,k){v.classList.toggle('on',k===i);});
+    bs.forEach(function(b,k){b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});sync();}
+  btn.addEventListener('click',function(){held=!held;sync();});
+  bs.forEach(function(b,i){b.addEventListener('click',function(){goEx(i);});});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;sync();},{threshold:.1}).observe(st);
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(+e.target.getAttribute('data-e'));});},{rootMargin:'-49% 0px -49% 0px'});
+    as.forEach(function(x){o.observe(x);});
+  }
+  sync();
+})();
+
+/* clips: loaded and played only while visible, each with its own pause button */
+$$('video.mv').forEach(function(v){
+  var btn=D.createElement('button'),held=reduce,seen=false;
+  btn.type='button';btn.className='mv-b';
+  function face(){
+    btn.setAttribute('aria-label',held?'Spustit video':'Zastavit video');
+    btn.innerHTML=held?PLAY:PAUSE;
+  }
+  function sync(){if(seen&&!held){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}
+  v.muted=true;face();v.parentNode.appendChild(btn);
+  btn.addEventListener('click',function(){held=!held;face();sync();});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;sync();},{threshold:.15}).observe(v);
+});
+
+/* body scan driven by the scroll position */
+(function(){
+  var sec=D.getElementById('cmz-sken');if(!sec)return;
+  $$('[data-x]',sec).forEach(function(b){b.addEventListener('click',function(){goEx(+b.getAttribute('data-x'));});});
+  if(reduce)return;
+  sec.classList.add('live');
+  var im=$$('.sk-i',sec),tx=$$('.sk',sec),nb=$$('.sk-n button',sec),ln=sec.querySelector('.sk-l'),cv=sec.querySelector('.sk-r'),cx=cv.getContext('2d');
+  /* turntable: SHEETS strips of PER frames each */
+  var SHEETS=8,PER=5,N=SHEETS*PER,sh=[],ok=0,last=-1,want=false;
+  var TURN=.24,SW=[[.3,.42],[.52,.64],[.74,.86]],STOP=[.25,.47,.69,.93],raf=0,cur=-1;
+  function load(){if(want)return;want=true;
+    for(var i=0;i<SHEETS;i++)(function(i){var g=new Image();g.onload=function(){sh[i]=g;ok++;last=-1;ask();};g.src='otoceni-'+(i+1)+'.webp';})(i);}
+  function cl(v){return v<0?0:v>1?1:v;}
+  function paint(){
+    raf=0;
+    var r=sec.getBoundingClientRect(),vh=window.innerHeight,p=cl(-r.top/(r.height-vh));
+    if(r.bottom<-vh||r.top>vh*2)return;
+    /* the turn begins while the stage is still sliding in */
+    var a=cl((vh*.7-r.top)/(vh*.7+(r.height-vh)*TURN)),f=Math.min(N-1,Math.floor((1-Math.pow(1-a,1.6))*N));
+    var show=ok===SHEETS&&a<1;
+    cv.style.opacity=show?1:0;
+    if(show&&f!==last){last=f;var g=sh[Math.floor(f/PER)],w=g.width/PER;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(g,(f%PER)*w,0,w,g.height,0,0,cv.width,cv.height);}
+    var k=0,line=-1;
+    SW.forEach(function(s,i){
+      var q=cl((p-s[0])/(s[1]-s[0]));q=q*q*(3-2*q);
+      im[i+1].style.clipPath='inset(0 0 '+((1-q)*100).toFixed(2)+'% 0)';
+      if(q>0&&q<1)line=q;
+      if(q>.4)k=i+1;
+    });
+    ln.style.opacity=line<0?0:1;if(line>=0)ln.style.transform='translateY('+(line*ln.parentNode.clientHeight).toFixed(1)+'px)';
+    if(k!==cur){cur=k;
+      tx.forEach(function(t,i){t.classList.toggle('on',i===k);});
+      nb.forEach(function(b,i){b.classList.toggle('on',i===k);if(i===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
+  }
+  function ask(){if(!raf)raf=requestAnimationFrame(paint);}
+  nb.forEach(function(b,i){b.addEventListener('click',function(){
+    window.scrollTo({top:window.pageYOffset+sec.getBoundingClientRect().top+(sec.offsetHeight-window.innerHeight)*STOP[i],behavior:'smooth'});});});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();im.forEach(function(x){x.loading='eager';});load();}},{rootMargin:'150% 0px'}).observe(sec);else load();
+  window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);ask();
+})();
+
+/* the scale film: two sentences, then it darkens into the scan */
+(function(){
+  var st=D.getElementById('cmz-pribeh');if(!st||reduce)return;
+  st.classList.add('live2');var b=$$('.st-b',st),pin=st.querySelector('.st-p'),raf=0;
+  function paint(){raf=0;var r=st.getBoundingClientRect(),p=-r.top/(r.height-window.innerHeight);if(p<-1||p>1.6)return;
+    var k=p>.42?1:0;b[0].classList.toggle('on',k===0);b[1].classList.toggle('on',k===1);
+    pin.style.setProperty('--dk',Math.max(0,Math.min(1,(p-.34)/.5))*.92);}
+  function ask(){if(!raf)raf=requestAnimationFrame(paint);}
+  window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);ask();
+})();
+
+/* try it: constant 80 kg, resting expenditure by Katch-McArdle = 370 + 21.6 x lean mass */
+(function(){
+  var t=D.getElementById('zk-t');if(!t)return;
+  function $(i){return D.getElementById(i);}
+  function num(v,d){return v.toFixed(d).replace('.',',');}
+  function up(){
+    var p=+t.value,fat=80*p/100,lean=80-fat,k=Math.round((370+21.6*lean)/10)*10;
+    $('zk-p').textContent=p+'\u00a0%';
+    $('zk-fk').textContent=num(fat,fat%1?1:0);$('zk-lk').textContent=num(lean,lean%1?1:0);
+    $('zk-k').textContent=String(k).replace(/(\d)(\d{3})$/,'$1\u00a0$2');
+    t.setAttribute('aria-valuetext',p+' procent tuku, odhad klidového výdeje '+k+' kilokalorií za den');
+  }
+  /* figure: 35 frames of one morph, 7 strips of 5 */
+  var cv=$('zk-c'),cx=cv.getContext('2d'),SH=7,PER=5,sh=[],ok=0;
+  function fig(){if(ok<SH)return;var f=Math.max(0,Math.min(SH*PER-1,Math.round((+t.value-12)/33*(SH*PER-1)))),g=sh[Math.floor(f/PER)],w=g.width/PER;
+    cx.drawImage(g,(f%PER)*w,0,w,g.height,0,0,cv.width,cv.height);}
+  function load(){for(var i=0;i<SH;i++)(function(i){var g=new Image();g.onload=function(){sh[i]=g;ok++;fig();};g.src='premena-'+(i+1)+'.webp';})(i);}
+  /* shows once by itself what the slider does; any touch ends it */
+  var mine=false,demo=false;
+  function play(){if(demo||mine||reduce)return;demo=true;var t0=0;
+    (function step(ts){if(mine)return;if(ts&&!t0)t0=ts;var k=ts?Math.min(1,(ts-t0)/4200):0;
+      t.value=Math.round(k<.55?20+20*(.5-.5*Math.cos(Math.PI*k/.55)):20+20*(.5+.5*Math.cos(Math.PI*(k-.55)/.45)));up();fig();
+      if(k<1)requestAnimationFrame(step);})(0);}
+  ['pointerdown','keydown','focus'].forEach(function(e){t.addEventListener(e,function(){mine=true;});});
+  t.addEventListener('input',function(){mine=true;up();fig();});up();
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();load();}},{rootMargin:'120% 0px'}).observe(t);
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();play();}},{threshold:1}).observe(t);
+  }else load();
+})();
+
+/* primary buttons lean toward the pointer */
+if(canHover&&!reduce){
+  $$('.mag').forEach(function(b){
+    b.addEventListener('pointermove',function(e){
+      var r=b.getBoundingClientRect();
+      b.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*12+'px,'+((e.clientY-r.top)/r.height-.5)*10+'px)';
+    });
+    b.addEventListener('pointerleave',function(){b.style.transform='';});
+  });
+}
+
+/* ambient trace lines (canvas), calm sine fields that bend away from the pointer */
+function field(cv){
+  var ctx=cv.getContext('2d');if(!ctx)return;
+  var dark=cv.hasAttribute('data-dark'),red=cv.getAttribute('data-red'),low=red==='bottom',top=red==='top',host=cv.parentNode;
+  var w=0,h=0,t=Math.random()*40,raf=0,on=false,px=-9999,py=-9999;
+  function size(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    w=cv.clientWidth;h=cv.clientHeight;
+    cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    var n=w<700?7:11,fh=low?h-64:h,gap=fh/(n+1),amp=Math.min(gap*.62,30),redAt=low?n-1:(top?0:Math.round(n*.64));
+    for(var i=0;i<n;i++){
+      ctx.beginPath();
+      for(var x=-12;x<=w+12;x+=10){
+        var u=x/Math.max(w,1);
+        var y=gap*(i+1)+Math.sin(u*5.2+t*.5+i*.55)*amp+Math.sin(u*11.5-t*.34+i*1.3)*amp*.4;
+        if(low&&i===redAt)y=h-27+Math.sin(u*5.2+t*.5)*11+Math.sin(u*11.5-t*.34)*5;
+        if(top&&i===redAt)y=30+Math.sin(u*5.2+t*.5)*11+Math.sin(u*11.5-t*.34)*5;
+        var dx=x-px,dy=y-py;
+        y+=(dy<0?-1:1)*38*Math.exp(-(dx*dx+dy*dy)/11000);
+        if(x===-12)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      if(i===redAt){ctx.lineWidth=1.8;ctx.strokeStyle='rgba(238,36,38,.9)';}
+      else{ctx.lineWidth=1;ctx.strokeStyle=dark?'rgba(255,255,255,.17)':'rgba(27,69,143,.17)';}
+      ctx.stroke();
+    }
+  }
+  function loop(){t+=.016;draw();raf=requestAnimationFrame(loop);}
+  function start(){if(on||reduce)return;on=true;raf=requestAnimationFrame(loop);}
+  function stop(){on=false;cancelAnimationFrame(raf);}
+  size();draw();
+  cv._field={start:start,stop:stop};
+  if('ResizeObserver' in window)new ResizeObserver(function(){size();draw();}).observe(cv);
+  if('IntersectionObserver' in window&&!cv.closest('.kon'))new IntersectionObserver(function(es){if(es[0].isIntersecting)start();else stop();}).observe(cv);
+  if(canHover){
+    host.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;});
+    host.addEventListener('pointerleave',function(){px=py=-9999;});
+  }
+}
+$$('canvas[data-field]').forEach(field);
+})();
+
+</script>
+</body>
+</html>
